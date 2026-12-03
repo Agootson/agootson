@@ -353,15 +353,17 @@ footer {
     .lightbox-image {
       position:relative; min-height:420px; display:grid; place-items:center; background:#101318;
       overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none;
+      cursor:grab;
     }
+    .lightbox-image:active { cursor:grabbing; }
     .lightbox-image img {
       max-width:100%; max-height:86vh; object-fit:contain; display:block;
-      -webkit-user-drag:none; user-select:none;
+      pointer-events:none; -webkit-user-drag:none; user-select:none;
     }
-    .lightbox-image.swipe-next img { animation:swipeNext .22s ease; }
-    .lightbox-image.swipe-prev img { animation:swipePrev .22s ease; }
-    @keyframes swipeNext { from { opacity:.55; transform:translateX(24px); } to { opacity:1; transform:translateX(0); } }
-    @keyframes swipePrev { from { opacity:.55; transform:translateX(-24px); } to { opacity:1; transform:translateX(0); } }
+    .lightbox-image.swipe-next img { animation:swipeNext .28s cubic-bezier(.22,.61,.36,1); }
+    .lightbox-image.swipe-prev img { animation:swipePrev .28s cubic-bezier(.22,.61,.36,1); }
+    @keyframes swipeNext { from { opacity:.4; transform:translateX(45px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes swipePrev { from { opacity:.4; transform:translateX(-45px); } to { opacity:1; transform:translateX(0); } }
     @media(prefers-reduced-motion:reduce) {
       .lightbox-image.swipe-next img, .lightbox-image.swipe-prev img { animation:none; }
     }
@@ -561,6 +563,7 @@ footer {
     document.getElementById("year").textContent = new Date().getFullYear();
 
     const lightbox = document.getElementById("lightbox");
+    const lightboxClose = document.getElementById("lightboxClose");
     const lightboxImageArea = document.querySelector(".lightbox-image");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxTitle = document.getElementById("lightboxTitle");
@@ -933,13 +936,34 @@ footer {
       renderComments(photo);
       lightbox.classList.add("show");
       document.body.style.overflow = "hidden";
+      preloadAdjacentPhotos();
       lightboxClose.focus();
     }
 
     function navigateLightbox(step) {
-      if (!filteredPhotos.length) return;
+      if (!filteredPhotos.length || currentIndex < 0) return;
+
       currentIndex = (currentIndex + step + filteredPhotos.length) % filteredPhotos.length;
+
+      // Restart the directional slide animation for every navigation.
+      lightboxImageArea.classList.remove("swipe-next", "swipe-prev");
+      void lightboxImageArea.offsetWidth;
+      lightboxImageArea.classList.add(step > 0 ? "swipe-next" : "swipe-prev");
+
       openLightbox(currentIndex);
+      preloadAdjacentPhotos();
+    }
+
+    function preloadAdjacentPhotos() {
+      if (!filteredPhotos.length || currentIndex < 0) return;
+
+      const nextIndex = (currentIndex + 1) % filteredPhotos.length;
+      const previousIndex = (currentIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+
+      [nextIndex, previousIndex].forEach(index => {
+        const image = new Image();
+        image.src = resolveImagePath(filteredPhotos[index].image);
+      });
     }
 
     function closeLightbox() {
@@ -1067,30 +1091,46 @@ footer {
     document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
 
-    // Mobile photo navigation: swipe left for next, right for previous.
-    let swipeStartX = 0;
-    let swipeStartY = 0;
-    let swipeTracking = false;
-    lightboxImageArea.addEventListener("touchstart", event => {
-      if (event.touches.length !== 1) { swipeTracking = false; return; }
-      swipeStartX = event.touches[0].clientX;
-      swipeStartY = event.touches[0].clientY;
-      swipeTracking = true;
-    }, { passive:true });
-    lightboxImageArea.addEventListener("touchend", event => {
-      if (!swipeTracking || !event.changedTouches.length) return;
-      swipeTracking = false;
-      const dx = event.changedTouches[0].clientX - swipeStartX;
-      const dy = event.changedTouches[0].clientY - swipeStartY;
-      // Ignore vertical movement and short taps; keep page scrolling natural.
-      if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
-      const direction = dx < 0 ? 1 : -1;
-      lightboxImageArea.classList.remove("swipe-next", "swipe-prev");
-      void lightboxImageArea.offsetWidth;
-      lightboxImageArea.classList.add(direction > 0 ? "swipe-next" : "swipe-prev");
-      navigateLightbox(direction);
-    }, { passive:true });
-    lightboxImageArea.addEventListener("touchcancel", () => { swipeTracking = false; }, { passive:true });
+    // Swipe left/right to navigate. Pointer Events support touch and mouse.
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let activePointerId = null;
+    const SWIPE_THRESHOLD = 55;
+    const SWIPE_RATIO = 1.25;
+
+    lightboxImageArea.addEventListener("pointerdown", event => {
+      if (!event.isPrimary) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+      activePointerId = event.pointerId;
+
+      // Continue tracking if the pointer moves beyond the image area.
+      try { lightboxImageArea.setPointerCapture(event.pointerId); } catch (_) {}
+    });
+
+    lightboxImageArea.addEventListener("pointerup", event => {
+      if (activePointerId !== event.pointerId) return;
+
+      const dx = event.clientX - pointerStartX;
+      const dy = event.clientY - pointerStartY;
+      activePointerId = null;
+
+      // Ignore taps, short drags and primarily vertical gestures.
+      if (Math.abs(dx) < SWIPE_THRESHOLD) return;
+      if (Math.abs(dx) < Math.abs(dy) * SWIPE_RATIO) return;
+
+      navigateLightbox(dx < 0 ? 1 : -1);
+    });
+
+    lightboxImageArea.addEventListener("pointercancel", () => {
+      activePointerId = null;
+    });
+
+    lightboxImageArea.addEventListener("lostpointercapture", () => {
+      activePointerId = null;
+    });
 
     lightboxFavorite.addEventListener("click", () => {
       if (currentIndex >= 0) toggleFavorite(filteredPhotos[currentIndex]);
@@ -1104,9 +1144,28 @@ footer {
     });
     document.addEventListener("keydown", event => {
       if (!lightbox.classList.contains("show")) return;
-      if (event.key === "Escape") closeLightbox();
-      if (event.key === "ArrowLeft") navigateLightbox(-1);
-      if (event.key === "ArrowRight") navigateLightbox(1);
+
+      const active = document.activeElement;
+      const isTyping = active && (
+        active.matches("input, textarea, select") || active.isContentEditable
+      );
+
+      if (event.key === "Escape") {
+        closeLightbox();
+        return;
+      }
+
+      // Keep arrow keys available for editing text in visitor comments.
+      if (isTyping) return;
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigateLightbox(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        navigateLightbox(1);
+      }
     });
 
     async function loadGallery() {
