@@ -1,928 +1,241 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#e31b23">
-
   <meta name="description" content="Welcome to David Agootson's official website and portfolio. Computer Science and Engineering student at GTU and ICCR scholar from South Sudan.">
   <meta name="author" content="David Agootson">
   <link rel="canonical" href="https://agootson.is-a.dev/">
   <link rel="icon" type="image/png" href="./images.png">
   <link rel="shortcut icon" type="image/png" href="./images.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <title>David Agootson | Official Website</title>
-
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agootson.is-a.dev/">
   <meta property="og:title" content="David Agootson | Official Website &amp; Portfolio">
   <meta property="og:description" content="David Agootson's official website and portfolio. Computer Science and Engineering student at GTU.">
   <meta property="og:site_name" content="David Agootson">
-
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="David Agootson | Official Website &amp; Portfolio">
   <meta name="twitter:description" content="David Agootson's official website and portfolio.">
 
   <!-- Google Search site-name information -->
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "agootson.is-a.dev",
-  "alternateName": [
-    "Agootson",
-    "David Agootson"
-  ],
-  "url": "https://agootson.is-a.dev/"
-}
-</script>
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "agootson.is-a.dev",
+    "alternateName": ["Agootson", "David Agootson"],
+    "url": "https://agootson.is-a.dev/"
+  }
+  </script>
 
-  <!-- Website styling -->
   <style>
     @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
 
     :root {
-      --bg: #f7f8fa;
-      --white: #ffffff;
-      --text: #171a1f;
-      --muted: #747981;
-      --line: #e7e9ed;
-      --red: #e31b23;
-      --red-soft: #fff1f2;
-      --red-dark: #b9151c;
-      --sidebar: 250px;
-      --sidebar-small: 78px;
+      --bg:#f7f8fa; --white:#ffffff; --text:#171a1f; --muted:#747981; --line:#e7e9ed;
+      --red:#e31b23; --red-soft:#fff1f2; --red-dark:#b9151c;
+      --sidebar:250px; --sidebar-small:78px;
+      --glass:linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+      --glass-red:linear-gradient(135deg, rgba(227,27,35,.90), rgba(185,21,28,.74));
+      --glass-edge:rgba(255,255,255,.85);
+      --glass-shadow:inset 0 1px 1px #fff, inset 0 -1px 2px rgba(255,255,255,.55), 0 10px 30px rgba(18,28,45,.09);
+      --frost:blur(18px) saturate(180%);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { min-height:100vh; background:var(--bg); color:var(--text); font-family:Inter, Arial, sans-serif; overflow-x:hidden; isolation:isolate; }
+    /* Soft colour behind the glass */
+    body::before {
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(227,27,35,.20), transparent 30%),
+        radial-gradient(circle at 88% 12%, rgba(227,27,35,.11), transparent 32%),
+        radial-gradient(circle at 70% 85%, rgba(227,27,35,.14), transparent 34%),
+        radial-gradient(circle at 15% 92%, rgba(116,121,129,.14), transparent 30%);
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, Arial, sans-serif;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    /* Keyboard accessibility */
-    :focus-visible {
-      outline: 3px solid rgba(227, 27, 35, .55);
-      outline-offset: 3px;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 2000;
-      padding: 11px 15px;
-      border-radius: 8px;
-      background: var(--text);
-      color: #fff;
-      font-size: .8rem;
-      font-weight: 700;
-      transform: translateY(-160%);
-      transition: transform .2s ease;
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    :focus-visible { outline:3px solid rgba(227,27,35,.55); outline-offset:3px; }
+    .skip-link { position:fixed; top:12px; left:12px; z-index:2000; padding:11px 15px; border-radius:8px; background:var(--text); color:#fff; font-size:.8rem; font-weight:700; transform:translateY(-160%); transition:transform .2s ease; }
+    .skip-link:focus { transform:translateY(0); }
 
     /* Sidebar */
+    .sidebar { position:fixed; inset:0 auto 0 0; z-index:1000; width:var(--sidebar); display:flex; flex-direction:column; padding:30px 16px 22px; background:var(--glass); -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); border-right:1px solid var(--glass-edge); box-shadow:var(--glass-shadow); transition:width .25s ease, transform .25s ease; }
+    .collapse { position:absolute; top:18px; right:-19px; width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.45); border-radius:50%; color:#fff; background:var(--glass-red); cursor:pointer; box-shadow:inset 0 1px 1px rgba(255,255,255,.6), 0 8px 22px rgba(227,27,35,.25); transition:.2s ease; }
+    .collapse:hover { background:var(--red-dark); transform:scale(1.05); }
+    .collapse span { font-size:1.5rem; line-height:1; transform:translateY(-1px); }
+    .nav { display:flex; flex-direction:column; gap:4px; }
+    .nav a { position:relative; min-height:48px; display:flex; align-items:center; gap:17px; padding:10px 14px; border:1px solid transparent; border-radius:14px; color:#72767d; font-size:.79rem; font-weight:600; transition:background .18s ease, color .18s ease, transform .18s ease; }
+    .nav a:hover, .nav a.active { color:var(--red); background:linear-gradient(135deg, rgba(227,27,35,.13), rgba(255,241,242,.45)); border-color:var(--glass-edge); box-shadow:inset 0 1px 1px #fff, 0 4px 14px rgba(227,27,35,.10); }
+    .nav a:hover { transform:translateX(2px); }
+    .nav a:focus-visible { outline-offset:-3px; }
+    .nav a.active::before { content:""; position:absolute; left:-16px; top:8px; bottom:8px; width:4px; border-radius:0 4px 4px 0; background:var(--red); }
+    .icon { width:22px; flex:0 0 22px; display:grid; place-items:center; color:#737982; font-size:.95rem; line-height:1; transition:color .18s ease, transform .18s ease; }
+    .nav a:hover .icon { transform:scale(1.06); }
+    .nav a:hover .icon, .nav a.active .icon { color:var(--red); }
+    body.collapsed .sidebar { width:var(--sidebar-small); }
+    body.collapsed .nav-label { display:none; }
+    body.collapsed .nav a { justify-content:center; padding-inline:0; }
+    body.collapsed .collapse span { transform:rotate(180deg); }
+    .main { margin-left:var(--sidebar); transition:margin-left .25s ease; }
+    body.collapsed .main { margin-left:var(--sidebar-small); }
+    .container { width:min(1120px, calc(100% - 72px)); margin-inline:auto; }
 
-    .sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 1000;
-      width: var(--sidebar);
-      display: flex;
-      flex-direction: column;
-      padding: 30px 16px 22px;
-      background: var(--white);
-      border-right: 1px solid var(--line);
-      transition: width .25s ease, transform .25s ease;
-    }
+    /* Hero */
+    .hero { display:grid; align-items:center; padding:clamp(70px,9vh,112px) 0 45px; }
+    .hero-copy { max-width:850px; }
+    .eyebrow { margin-bottom:14px; color:var(--red); font-size:.66rem; font-weight:800; letter-spacing:.2em; }
+    .hero h1 { max-width:720px; font-size:clamp(3.2rem,6vw,5.8rem); line-height:.94; letter-spacing:-.075em; }
+    .hero h1 span { color:var(--red); }
+    .hero-title { margin-top:22px; color:#555a63; font-size:1rem; font-weight:600; line-height:1.6; }
+    .hero-description { max-width:650px; margin-top:17px; color:var(--muted); font-size:.86rem; line-height:1.85; }
+    .slogan { max-width:640px; margin-top:16px; color:#626770; font-size:.84rem; line-height:1.7; font-style:italic; }
 
-    .collapse {
-      position: absolute;
-      top: 18px;
-      right: -19px;
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border: 0;
-      border-radius: 50%;
-      color: white;
-      background: var(--red);
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(227,27,35,.18);
-      transition: .2s ease;
-    }
+    /* About */
+    .about { display:grid; grid-template-columns:.8fr 1.2fr; align-items:center; gap:50px; padding:35px 0 70px; }
+    .about > div:last-child { padding:clamp(20px,3vw,34px); border:1px solid var(--glass-edge); border-radius:26px; background:var(--glass); -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); box-shadow:var(--glass-shadow); }
+    .about-photos { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+    .about-photo { position:relative; aspect-ratio:4/5; overflow:hidden; border:0; border-radius:22px; padding:0; background:#e9edf3; box-shadow:0 10px 28px rgba(18,28,45,.07); cursor:zoom-in; text-align:left; }
+    .about-photo::after { content:"View photo"; position:absolute; left:10px; right:10px; bottom:10px; padding:9px 11px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(15,18,24,.45); -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); box-shadow:inset 0 1px 1px rgba(255,255,255,.4); color:#fff; font-size:.68rem; font-weight:700; text-align:center; opacity:0; transform:translateY(5px); transition:opacity .2s ease, transform .2s ease; }
+    .about-photo:hover::after, .about-photo:focus-visible::after { opacity:1; transform:translateY(0); }
+    .about-photo img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .35s ease; }
+    .about-photo:hover img { transform:scale(1.035); }
+    .about h2 { max-width:600px; font-size:clamp(2rem,4vw,3.15rem); line-height:1.04; letter-spacing:-.06em; }
+    .about p { max-width:620px; margin-top:17px; color:var(--muted); font-size:.84rem; line-height:1.85; }
+    .about .about-slogan { margin-top:19px; padding:14px 17px; border:1px solid var(--glass-edge); border-left:4px solid var(--red); border-radius:14px; background:linear-gradient(135deg, rgba(255,241,242,.85), rgba(255,241,242,.4)); box-shadow:var(--glass-shadow); color:#555a63; font-size:.9rem; font-weight:600; font-style:italic; line-height:1.7; }
+    .text-link { display:inline; margin:0; color:var(--red); font-size:inherit; font-weight:700; }
 
-    .collapse:hover {
-      background: var(--red-dark);
-      transform: scale(1.05);
-    }
-
-    .collapse span {
-      font-size: 1.5rem;
-      line-height: 1;
-      transform: translateY(-1px);
-    }
-
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav a {
-      position: relative;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      gap: 17px;
-      padding: 10px 14px;
-      border-radius: 7px;
-      color: #72767d;
-      font-size: .79rem;
-      font-weight: 600;
-      transition: background .18s ease, color .18s ease, transform .18s ease;
-    }
-
-    .nav a:hover {
-      color: var(--red);
-      background: #fff5f5;
-      transform: translateX(2px);
-    }
-
-    .nav a.active {
-      color: var(--red);
-      background: var(--red-soft);
-    }
-
-    .nav a:focus-visible {
-      outline-offset: -3px;
-    }
-
-    .nav a.active::before {
-      content: "";
-      position: absolute;
-      left: -16px;
-      top: 8px;
-      bottom: 8px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: var(--red);
-    }
-
-    .icon {
-      width: 22px;
-      flex: 0 0 22px;
-      display: grid;
-      place-items: center;
-      color: #737982;
-      font-size: .95rem;
-      line-height: 1;
-      transition: color .18s ease, transform .18s ease;
-    }
-
-    .nav a:hover .icon {
-      transform: scale(1.06);
-    }
-
-    .nav a:hover .icon,
-    .nav a.active .icon {
-      color: var(--red);
-    }
-
-    /* Collapsed sidebar */
-
-    body.collapsed .sidebar {
-      width: var(--sidebar-small);
-    }
-
-    body.collapsed .nav-label {
-      display: none;
-    }
-
-    body.collapsed .nav a {
-      justify-content: center;
-      padding-inline: 0;
-    }
-
-    body.collapsed .collapse span {
-      transform: rotate(180deg);
-    }
-
-    .main {
-      margin-left: var(--sidebar);
-      transition: margin-left .25s ease;
-    }
-
-    body.collapsed .main {
-      margin-left: var(--sidebar-small);
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 72px));
-      margin-inline: auto;
-    }
-
-    /* Hero section */
-
-    .hero {
-      min-height: auto;
-      display: grid;
-      align-items: center;
-      padding: clamp(70px, 9vh, 112px) 0 45px;
-    }
-
-    .hero-copy {
-      max-width: 850px;
-    }
-
-    .eyebrow {
-      margin-bottom: 14px;
-      color: var(--red);
-      font-size: .66rem;
-      font-weight: 800;
-      letter-spacing: .2em;
-    }
-
-    .hero h1 {
-      max-width: 720px;
-      font-size: clamp(3.2rem, 6vw, 5.8rem);
-      line-height: .94;
-      letter-spacing: -.075em;
-    }
-
-    .hero h1 span {
-      color: var(--red);
-    }
-
-    .hero-title {
-      margin-top: 22px;
-      color: #555a63;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.6;
-    }
-
-    .hero-description {
-      max-width: 650px;
-      margin-top: 17px;
-      color: var(--muted);
-      font-size: .86rem;
-      line-height: 1.85;
-    }
-
-    .slogan {
-      max-width: 640px;
-      margin-top: 16px;
-      color: #626770;
-      font-size: .84rem;
-      line-height: 1.7;
-      font-style: italic;
-    }
-
-    /* About section */
-
-    .about {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      align-items: center;
-      gap: 50px;
-      padding: 35px 0 70px;
-    }
-
-    .about-photos {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .about-photo {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border: 0;
-      border-radius: 12px;
-      padding: 0;
-      background: #e9edf3;
-      box-shadow: 0 10px 28px rgba(18, 28, 45, .07);
-      cursor: zoom-in;
-      text-align: left;
-    }
-
-    .about-photo::after {
-      content: "View photo";
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      padding: 9px 11px;
-      border-radius: 7px;
-      background: rgba(15, 18, 24, .72);
-      color: #fff;
-      font-size: .68rem;
-      font-weight: 700;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(5px);
-      transition: opacity .2s ease, transform .2s ease;
-    }
-
-    .about-photo:hover::after,
-    .about-photo:focus-visible::after {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .about-photo img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .about-photo:hover img {
-      transform: scale(1.035);
-    }
-
-    .about h2 {
-      max-width: 600px;
-      font-size: clamp(2rem, 4vw, 3.15rem);
-      line-height: 1.04;
-      letter-spacing: -.06em;
-    }
-
-    .about p {
-      max-width: 620px;
-      margin-top: 17px;
-      color: var(--muted);
-      font-size: .84rem;
-      line-height: 1.85;
-    }
-
-    .about .about-slogan {
-      margin-top: 19px;
-      padding: 14px 17px;
-      border-left: 4px solid var(--red);
-      border-radius: 0 8px 8px 0;
-      background: var(--red-soft);
-      color: #555a63;
-      font-size: .9rem;
-      font-weight: 600;
-      font-style: italic;
-      line-height: 1.7;
-    }
-
-    .text-link {
-      display: inline;
-      margin: 0;
-      color: var(--red);
-      font-size: inherit;
-      font-weight: 700;
-    }
-
-    /* Homepage photo viewer */
-
-    .photo-viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 2100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 22px;
-      background: rgba(8, 11, 17, .92);
-    }
-
-    .photo-viewer.show {
-      display: flex;
-    }
-
-    .photo-viewer-panel {
-      position: relative;
-      width: min(1100px, 96vw);
-      max-height: 92vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 250px;
-      overflow: hidden;
-      border-radius: 13px;
-      background: #fff;
-    }
-
-    .photo-viewer-image {
-      min-height: 300px;
-      display: grid;
-      place-items: center;
-      background: #101318;
-    }
-
-    .photo-viewer-image img {
-      display: block;
-      max-width: 100%;
-      max-height: 88vh;
-      object-fit: contain;
-    }
-
-    .photo-viewer-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 13px;
-      padding: 24px;
-    }
-
-    .photo-viewer-info h2 {
-      font-size: 1.15rem;
-      line-height: 1.3;
-    }
-
-    .photo-viewer-info p {
-      color: var(--muted);
-      font-size: .76rem;
-      line-height: 1.7;
-    }
-
-    .photo-viewer-download {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 15px;
-      border-radius: 8px;
-      background: var(--red);
-      color: #fff;
-      font-size: .74rem;
-      font-weight: 800;
-    }
-
-    .photo-viewer-download:hover {
-      background: var(--red-dark);
-    }
-
-    .photo-viewer-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      width: 40px;
-      height: 40px;
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 50%;
-      background: rgba(0,0,0,.62);
-      color: #fff;
-      font-size: 1.35rem;
-      cursor: pointer;
-    }
-
-    @media (max-width: 760px) {
-      .photo-viewer-panel {
-        grid-template-columns: 1fr;
-        max-height: 94vh;
-        overflow-y: auto;
-      }
-
-      .photo-viewer-image {
-        min-height: 220px;
-      }
-
-      .photo-viewer-image img {
-        max-height: 62vh;
-      }
-
-      .photo-viewer-info {
-        padding: 18px;
-      }
-    }
+    /* Photo viewer */
+    .photo-viewer { position:fixed; inset:0; z-index:2100; display:none; align-items:center; justify-content:center; padding:22px; background:rgba(8,11,17,.62); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+    .photo-viewer.show { display:flex; }
+    .photo-viewer-panel { position:relative; width:min(1100px,96vw); max-height:92vh; display:grid; grid-template-columns:minmax(0,1fr) 250px; overflow:hidden; border:1px solid var(--glass-edge); border-radius:24px; background:rgba(255,255,255,.82); box-shadow:var(--glass-shadow); }
+    .photo-viewer-image { min-height:300px; display:grid; place-items:center; background:#101318; }
+    .photo-viewer-image img { display:block; max-width:100%; max-height:88vh; object-fit:contain; }
+    .photo-viewer-info { display:flex; flex-direction:column; justify-content:center; gap:13px; padding:24px; }
+    .photo-viewer-info h2 { font-size:1.15rem; line-height:1.3; }
+    .photo-viewer-info p { color:var(--muted); font-size:.76rem; line-height:1.7; }
+    .photo-viewer-download { display:inline-flex; justify-content:center; align-items:center; gap:8px; padding:12px 15px; border:1px solid rgba(255,255,255,.45); border-radius:999px; background:var(--glass-red); box-shadow:inset 0 1px 1px rgba(255,255,255,.6), 0 8px 22px rgba(227,27,35,.25); color:#fff; font-size:.74rem; font-weight:800; }
+    .photo-viewer-download:hover { background:var(--red-dark); }
+    .photo-viewer-close { position:absolute; top:12px; right:12px; z-index:2; width:40px; height:40px; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:rgba(0,0,0,.62); color:#fff; font-size:1.35rem; cursor:pointer; }
 
     /* Footer */
+    footer { width:min(1120px, calc(100% - 72px)); margin-inline:auto; padding:42px 0 28px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px 30px; border-top:1px solid var(--line); }
+    footer strong { color:var(--red); font-size:.9rem; }
+    footer p { margin-top:4px; color:#8b9098; font-size:.62rem; }
+    .socials { display:flex; justify-content:center; gap:7px; align-items:center; justify-self:center; grid-column:1/-1; width:100%; }
+    .socials a { width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--glass-edge); border-radius:50%; background:var(--glass); -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); box-shadow:var(--glass-shadow); color:#666d76; font-size:.92rem; font-weight:500; transition:color .2s ease, background .2s ease, transform .2s ease; }
+    .socials a i { line-height:1; }
+    .socials a:hover { color:var(--red); background:var(--red-soft); border-color:#f2b9bd; transform:translateY(-3px); }
+    .copyright { grid-column:1/-1; text-align:center; padding-top:10px; }
+    .mobile-menu, .backdrop { display:none; }
 
-    footer {
-      width: min(1120px, calc(100% - 72px));
-      margin-inline: auto;
-      padding: 42px 0 28px;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px 30px;
-      border-top: 1px solid var(--line);
+    @media (max-width:1050px) {
+      :root { --sidebar:225px; }
+      .container, footer { width:min(100% - 48px, 900px); }
     }
-
-    footer strong {
-      color: var(--red);
-      font-size: .9rem;
+    @media (max-width:900px) {
+      .sidebar { width:min(285px,86vw); transform:translateX(-105%); }
+      .sidebar.open { transform:translateX(0); }
+      .collapse { display:none; }
+      .main, body.collapsed .main { margin-left:0; }
+      .mobile-menu { position:fixed; top:14px; left:14px; z-index:1100; width:43px; height:43px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; border:1px solid rgba(255,255,255,.45); border-radius:14px; background:var(--glass-red); -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); box-shadow:inset 0 1px 1px rgba(255,255,255,.6), 0 8px 22px rgba(227,27,35,.25); cursor:pointer; }
+      .mobile-menu span { width:18px; height:2px; background:#fff; border-radius:2px; }
+      .backdrop { position:fixed; inset:0; z-index:900; display:block; background:rgba(20,27,39,.35); opacity:0; visibility:hidden; transition:.2s ease; }
+      .backdrop.show { opacity:1; visibility:visible; }
+      .container, footer { width:min(100% - 34px, 720px); }
+      .hero { grid-template-columns:1fr; padding:90px 0 35px; }
+      .hero-copy { text-align:center; }
+      .hero-description, .slogan { margin-inline:auto; }
+      .about { grid-template-columns:1fr; }
+      .about-photos { max-width:620px; }
     }
-
-    footer p {
-      margin-top: 4px;
-      color: #8b9098;
-      font-size: .62rem;
+    @media (max-width:760px) {
+      .photo-viewer-panel { grid-template-columns:1fr; max-height:94vh; overflow-y:auto; }
+      .photo-viewer-image { min-height:220px; }
+      .photo-viewer-image img { max-height:62vh; }
+      .photo-viewer-info { padding:18px; }
     }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 7px;
-      align-items: center;
-      justify-self: center;
-      grid-column: 1 / -1;
-      width: 100%;
+    @media (max-width:600px) {
+      .container, footer { width:calc(100% - 28px); }
+      .hero { padding-top:86px; padding-bottom:30px; }
+      .hero h1 { overflow-wrap:anywhere; font-size:clamp(2.65rem,14vw,4rem); }
+      .hero-title { font-size:.86rem; }
+      .hero-description, .slogan { font-size:.78rem; }
+      .about { padding:35px 0 52px; }
+      footer { grid-template-columns:1fr; text-align:center; }
+      .about-photos { width:100%; }
+      .copyright { grid-column:auto; }
     }
-
-    .socials a {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #dfe2e7;
-      border-radius: 50%;
-      background: white;
-      color: #666d76;
-      font-size: .92rem;
-      font-weight: 500;
-      transition: color .2s ease, background .2s ease,
-        border-color .2s ease, transform .2s ease,
-        box-shadow .2s ease;
+    @media (max-width:380px) {
+      .container, footer { width:calc(100% - 22px); }
+      .mobile-menu { top:10px; left:10px; }
     }
-
-    .socials a i {
-      line-height: 1;
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; }
     }
-
-    .socials a:hover {
-      color: var(--red);
-      background: var(--red-soft);
-      border-color: #f2b9bd;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(220, 38, 46, .12);
-    }
-
-    .copyright {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding-top: 10px;
-    }
-
-    .mobile-menu {
-      display: none;
-    }
-
-    .backdrop {
-      display: none;
-    }
-
-    /* Tablet */
-
-    @media (max-width: 1050px) {
-      :root {
-        --sidebar: 225px;
-      }
-
-      .container,
-      footer {
-        width: min(100% - 48px, 900px);
-      }
-    }
-
-    /* Mobile navigation */
-
-    @media (max-width: 900px) {
-      .sidebar {
-        width: min(285px, 86vw);
-        transform: translateX(-105%);
-        box-shadow: 18px 0 45px rgba(18,28,45,.13);
-      }
-
-      .sidebar.open {
-        transform: translateX(0);
-      }
-
-      .collapse {
-        display: none;
-      }
-
-      .main,
-      body.collapsed .main {
-        margin-left: 0;
-      }
-
-      .mobile-menu {
-        position: fixed;
-        top: 14px;
-        left: 14px;
-        z-index: 1100;
-        width: 43px;
-        height: 43px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 5px;
-        border: 0;
-        border-radius: 8px;
-        background: var(--red);
-        cursor: pointer;
-        box-shadow: 0 8px 22px rgba(227,27,35,.18);
-      }
-
-      .mobile-menu span {
-        width: 18px;
-        height: 2px;
-        background: white;
-        border-radius: 2px;
-      }
-
-      .backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 900;
-        display: block;
-        background: rgba(20,27,39,.35);
-        opacity: 0;
-        visibility: hidden;
-        transition: .2s ease;
-      }
-
-      .backdrop.show {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .container,
-      footer {
-        width: min(100% - 34px, 720px);
-      }
-
-      .hero {
-        min-height: auto;
-        grid-template-columns: 1fr;
-        padding: 90px 0 35px;
-      }
-
-      .hero-copy {
-        text-align: center;
-      }
-
-      .hero-description,
-      .slogan {
-        margin-inline: auto;
-      }
-
-      .about {
-        grid-template-columns: 1fr;
-      }
-
-      .about-photos {
-        max-width: 620px;
-      }
-    }
-
-    /* Small phones */
-
-    @media (max-width: 600px) {
-      .container,
-      footer {
-        width: calc(100% - 28px);
-      }
-
-      .hero {
-        padding-top: 86px;
-        padding-bottom: 30px;
-      }
-
-      .hero h1 {
-        overflow-wrap: anywhere;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.65rem, 14vw, 4rem);
-      }
-
-      .hero-title {
-        font-size: .86rem;
-      }
-
-      .hero-description,
-      .slogan {
-        font-size: .78rem;
-      }
-
-      .about {
-        padding: 35px 0 52px;
-      }
-
-      footer {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .about-photos {
-        width: 100%;
-      }
-
-      .socials {
-        justify-content: center;
-      }
-
-      .copyright {
-        grid-column: auto;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .container,
-      footer {
-        width: calc(100% - 22px);
-      }
-
-      .mobile-menu {
-        top: 10px;
-        left: 10px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition: none !important;
-      }
+    @media (prefers-reduced-transparency:reduce) {
+      .sidebar, .about > div:last-child, .socials a, .photo-viewer-panel { background:var(--white); -webkit-backdrop-filter:none; backdrop-filter:none; }
     }
   </style>
 </head>
 
 <body>
-
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Sidebar navigation -->
   <aside class="sidebar" id="sidebar">
-    <button class="collapse" id="collapse"
-      aria-label="Collapse sidebar">
-      <span>‹</span>
-    </button>
-
+    <button class="collapse" id="collapse" aria-label="Collapse sidebar"><span>‹</span></button>
     <nav class="nav" aria-label="Main navigation">
-      <a class="active" href="https://agootson.is-a.dev/" aria-current="page">
-        <span class="icon">
-          <i class="fa-solid fa-house" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Home</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/blog.html">
-        <span class="icon">
-          <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Blog</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/skills.html">
-        <span class="icon">
-          <i class="fa-solid fa-code" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Skills</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/gallery.html">
-        <span class="icon">
-          <i class="fa-regular fa-images" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Gallery</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/project.html">
-        <span class="icon">
-          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Projects</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/services.html">
-        <span class="icon">
-          <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Services</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/about.html">
-        <span class="icon">
-          <i class="fa-regular fa-user" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">About Me</span>
-      </a>
-
-      <a href="https://agootson.is-a.dev/contact.html">
-        <span class="icon">
-          <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
-        </span>
-        <span class="nav-label">Contact Me</span>
-      </a>
+      <a class="active" href="https://agootson.is-a.dev/" aria-current="page"><span class="icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="nav-label">Home</span></a>
+      <a href="https://agootson.is-a.dev/blog.html"><span class="icon"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></span><span class="nav-label">Blog</span></a>
+      <a href="https://agootson.is-a.dev/skills.html"><span class="icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><span class="nav-label">Skills</span></a>
+      <a href="https://agootson.is-a.dev/gallery.html"><span class="icon"><i class="fa-regular fa-images" aria-hidden="true"></i></span><span class="nav-label">Gallery</span></a>
+      <a href="https://agootson.is-a.dev/project.html"><span class="icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="nav-label">Projects</span></a>
+      <a href="https://agootson.is-a.dev/services.html"><span class="icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><span class="nav-label">Services</span></a>
+      <a href="https://agootson.is-a.dev/about.html"><span class="icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span><span class="nav-label">About Me</span></a>
+      <a href="https://agootson.is-a.dev/contact.html"><span class="icon"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></span><span class="nav-label">Contact Me</span></a>
     </nav>
   </aside>
 
-  <!-- Mobile menu -->
-  <button class="mobile-menu" id="mobileMenu"
-    aria-label="Open navigation" aria-expanded="false"
-    aria-controls="sidebar">
-    <span></span>
-    <span></span>
-    <span></span>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <span></span><span></span><span></span>
   </button>
-
   <div class="backdrop" id="backdrop" aria-hidden="true"></div>
 
   <main class="main" id="main-content" tabindex="-1">
-
-    <!-- Homepage introduction -->
     <section class="hero container">
       <div class="hero-copy">
-        <div class="eyebrow">
-          WELCOME TO DAVID AGOOTSON'S OFFICIAL WEBSITE
-        </div>
-
-        <h1>
-          Hi, I'm<br>
-          <span>David Agootson.</span>
-        </h1>
-
+        <div class="eyebrow">WELCOME TO DAVID AGOOTSON'S OFFICIAL WEBSITE</div>
+        <h1>Hi, I'm<br><span>David Agootson.</span></h1>
         <p class="hero-description">
           I'm a Computer Science and Engineering student at Gujarat
           Technological University and an ICCR scholar from South Sudan.
           I enjoy learning, building projects and exploring technology
           through practical work. I have had this interest for over a
-          decade now. Welcome to my website though it is still under construcion. I hope you enjoy sweetness here!
+          decade now. Welcome to my website though it is still under construction. I hope you enjoy sweetness here!
         </p>
       </div>
     </section>
 
-    <!-- About the website -->
     <section class="about container">
       <div class="about-photos">
-        <button class="about-photo" type="button"
-          data-photo-viewer
-          data-photo-title="David Agootson at college"
-          aria-label="View and download photo: David Agootson at college">
-          <img
-            src="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.30%20PM.jpeg"
-            alt="David Agootson at college"
-            loading="lazy"
-            decoding="async">
+        <button class="about-photo" type="button" data-photo-viewer data-photo-title="David Agootson at college" aria-label="View and download photo: David Agootson at college">
+          <img src="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.30%20PM.jpeg" alt="David Agootson at college" loading="lazy" decoding="async">
         </button>
-
-        <button class="about-photo" type="button"
-          data-photo-viewer
-          data-photo-title="David Agootson"
-          aria-label="View and download photo: David Agootson">
-          <img
-            src="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.29%20PM.jpeg"
-            alt="David Agootson"
-            loading="lazy"
-            decoding="async">
+        <button class="about-photo" type="button" data-photo-viewer data-photo-title="David Agootson" aria-label="View and download photo: David Agootson">
+          <img src="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.29%20PM.jpeg" alt="David Agootson" loading="lazy" decoding="async">
         </button>
       </div>
 
       <div>
         <div class="eyebrow">About this website</div>
         <h2>Stay updated with my day-to-day life.</h2>
-
-        <p class="about-slogan">
-          “Stand up for your principles, even when they're unpopular or out of fashion.”
-        </p>
-
+        <p class="about-slogan">“Stand up for your principles, even when they're unpopular or out of fashion.”</p>
         <p>
           I am not into sharing my personal life on the internet but I
           decided to build this platform for my colleagues, friends and
@@ -944,8 +257,7 @@
           <a class="text-link" href="https://agootson.is-a.dev/project.html">projects</a>,
           learn more about the skills I'm developing, read whatever I
           occasionally decide to write, or simply browse through the
-          <a class="text-link"
-          href="https://agootson.is-a.dev/gallery.html">Gallery</a>,
+          <a class="text-link" href="https://agootson.is-a.dev/gallery.html">Gallery</a>,
           where I'll be sharing my pictures and moments I've chosen
           to document.
 
@@ -956,146 +268,75 @@
           to post everything everywhere.
 
           The site will continue to evolve as I learn, build, experience
-          new things, and decide what is worth putting here. You can read more about me </p>
-
-        <a class="text-link"
-          href="https://agootson.is-a.dev/about.html">here. 
-        </a>
+          new things, and decide what is worth putting here. You can read more about me
+        </p>
+        <a class="text-link" href="https://agootson.is-a.dev/about.html">here.</a>
       </div>
     </section>
 
-    <!-- Homepage photo viewer -->
-    <div class="photo-viewer" id="photoViewer"
-      role="dialog" aria-modal="true" aria-labelledby="photoViewerTitle"
-      aria-hidden="true">
+    <div class="photo-viewer" id="photoViewer" role="dialog" aria-modal="true" aria-labelledby="photoViewerTitle" aria-hidden="true">
       <div class="photo-viewer-panel">
-        <button class="photo-viewer-close" id="photoViewerClose"
-          type="button" aria-label="Close photo viewer">×</button>
-
-        <div class="photo-viewer-image">
-          <img id="photoViewerImage" src="" alt="">
-        </div>
-
+        <button class="photo-viewer-close" id="photoViewerClose" type="button" aria-label="Close photo viewer">×</button>
+        <div class="photo-viewer-image"><img id="photoViewerImage" src="" alt=""></div>
         <div class="photo-viewer-info">
           <div class="eyebrow">PHOTO</div>
           <h2 id="photoViewerTitle">Photo</h2>
           <p>View the photo or download it to your device.</p>
-          <a class="photo-viewer-download" id="photoViewerDownload"
-            href="" download>
-            <i class="fa-solid fa-download" aria-hidden="true"></i>
-            Download photo
+          <a class="photo-viewer-download" id="photoViewerDownload" href="" download>
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Download photo
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Social links and copyright -->
     <footer>
       <div class="socials">
-        <a href="https://www.linkedin.com/in/agootson"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="LinkedIn" title="LinkedIn">
-          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-        </a>
-
-        <a href="https://www.threads.net/@agootson"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Threads" title="Threads">
-          <i class="fa-brands fa-threads" aria-hidden="true"></i>
-        </a>
-
-        <a href="https://www.facebook.com/agootson"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Facebook" title="Facebook">
-          <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-        </a>
-
-        <a href="https://x.com/agootson"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="X" title="X">
-          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-        </a>
-
-        <a href="https://www.instagram.com/agootson"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Instagram" title="Instagram">
-          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-        </a>
-
-        <a href="https://www.youtube.com/@agootson"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="YouTube" title="YouTube">
-          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-        </a>
-
-        <a href="https://www.reddit.com/user/hereoutsidethebox/"
-          target="_blank" rel="noopener noreferrer"
-          aria-label="Reddit" title="Reddit">
-          <i class="fa-brands fa-reddit-alien" aria-hidden="true"></i>
-        </a>
+        <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://x.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.youtube.com/@agootson" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        <a href="https://www.reddit.com/user/hereoutsidethebox/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
       </div>
-
-      <p class="copyright">
-        © <span id="year"></span> David Agootson. All rights reserved.
-      </p>
+      <p class="copyright">© <span id="year"></span> David Agootson. All rights reserved.</p>
     </footer>
-
   </main>
 
-  <!-- Sidebar functionality -->
   <script>
-    const sidebar = document.getElementById("sidebar");
-    const collapse = document.getElementById("collapse");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const backdrop = document.getElementById("backdrop");
-    const navLinks = sidebar.querySelectorAll(".nav a");
+    const $ = id => document.getElementById(id);
+    const sidebar = $("sidebar"), collapse = $("collapse"), mobileMenu = $("mobileMenu"), backdrop = $("backdrop");
+    const KEY = "agootson_sidebar_collapsed";
 
-    // Remember the desktop sidebar preference on this device.
+    // Remember the desktop sidebar preference.
     try {
-      if (localStorage.getItem("agootson_sidebar_collapsed") === "true") {
-        document.body.classList.add("collapsed");
-      }
-    } catch (error) {
-      // The page still works if browser storage is unavailable.
-    }
+      if (localStorage.getItem(KEY) === "true") document.body.classList.add("collapsed");
+    } catch (error) {}
 
     function updateCollapseButton() {
       const collapsed = document.body.classList.contains("collapsed");
+      const label = collapsed ? "Expand sidebar" : "Collapse sidebar";
       collapse.setAttribute("aria-expanded", String(!collapsed));
-      collapse.setAttribute(
-        "aria-label",
-        collapsed ? "Expand sidebar" : "Collapse sidebar"
-      );
-      collapse.title = collapsed ? "Expand sidebar" : "Collapse sidebar";
+      collapse.setAttribute("aria-label", label);
+      collapse.title = label;
     }
-
     updateCollapseButton();
 
     collapse.addEventListener("click", () => {
       document.body.classList.toggle("collapsed");
       updateCollapseButton();
-
       try {
-        localStorage.setItem(
-          "agootson_sidebar_collapsed",
-          String(document.body.classList.contains("collapsed"))
-        );
-      } catch (error) {
-        // Ignore storage errors; the current-page toggle still works.
-      }
+        localStorage.setItem(KEY, String(document.body.classList.contains("collapsed")));
+      } catch (error) {}
     });
 
     function mobileSidebar(open, returnFocus = false) {
       sidebar.classList.toggle("open", open);
       backdrop.classList.toggle("show", open);
       mobileMenu.setAttribute("aria-expanded", String(open));
-      mobileMenu.setAttribute(
-        "aria-label",
-        open ? "Close navigation" : "Open navigation"
-      );
+      mobileMenu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       backdrop.setAttribute("aria-hidden", String(!open));
       document.body.style.overflow = open ? "hidden" : "";
-
       if (open) {
         const firstLink = sidebar.querySelector(".nav a");
         if (firstLink) firstLink.focus();
@@ -1104,94 +345,56 @@
       }
     }
 
-    mobileMenu.addEventListener("click", () => {
-      mobileSidebar(!sidebar.classList.contains("open"));
-    });
-
-    backdrop.addEventListener("click", () => {
-      mobileSidebar(false, true);
-    });
-
-    navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        if (window.innerWidth <= 900) {
-          mobileSidebar(false);
-        }
-      });
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && sidebar.classList.contains("open")) {
-        mobileSidebar(false, true);
-      }
-    });
-
+    mobileMenu.addEventListener("click", () => mobileSidebar(!sidebar.classList.contains("open")));
+    backdrop.addEventListener("click", () => mobileSidebar(false, true));
+    sidebar.querySelectorAll(".nav a").forEach(link => link.addEventListener("click", () => {
+      if (window.innerWidth <= 900) mobileSidebar(false);
+    }));
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 900) {
-        mobileSidebar(false);
-      }
+      if (window.innerWidth > 900 && sidebar.classList.contains("open")) mobileSidebar(false);
     });
 
-    // Open a photo in the viewer and offer a direct download.
-    const photoViewer = document.getElementById("photoViewer");
-    const photoViewerImage = document.getElementById("photoViewerImage");
-    const photoViewerTitle = document.getElementById("photoViewerTitle");
-    const photoViewerDownload = document.getElementById("photoViewerDownload");
-    const photoViewerClose = document.getElementById("photoViewerClose");
-    const photoButtons = document.querySelectorAll("[data-photo-viewer]");
-    let lastPhotoTrigger = null;
+    // Photo viewer
+    const viewer = $("photoViewer"), viewerImage = $("photoViewerImage"), download = $("photoViewerDownload"), closeButton = $("photoViewerClose");
+    let lastTrigger = null;
 
     function openPhotoViewer(button) {
       const image = button.querySelector("img");
       if (!image) return;
-
-      lastPhotoTrigger = button;
-      const imageUrl = image.currentSrc || image.src;
+      lastTrigger = button;
+      const url = image.currentSrc || image.src;
       const title = button.dataset.photoTitle || image.alt || "Photo";
-
-      photoViewerImage.src = imageUrl;
-      photoViewerImage.alt = image.alt || title;
-      photoViewerTitle.textContent = title;
-      photoViewerDownload.href = imageUrl;
-      photoViewerDownload.setAttribute(
-        "download",
-        (title.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "photo") + ".jpg"
-      );
-
-      photoViewer.classList.add("show");
-      photoViewer.setAttribute("aria-hidden", "false");
+      viewerImage.src = url;
+      viewerImage.alt = image.alt || title;
+      $("photoViewerTitle").textContent = title;
+      download.href = url;
+      download.setAttribute("download", (title.trim().replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "photo") + ".jpg");
+      viewer.classList.add("show");
+      viewer.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      photoViewerClose.focus();
+      closeButton.focus();
     }
 
     function closePhotoViewer() {
-      photoViewer.classList.remove("show");
-      photoViewer.setAttribute("aria-hidden", "true");
-      photoViewerImage.src = "";
+      viewer.classList.remove("show");
+      viewer.setAttribute("aria-hidden", "true");
+      viewerImage.src = "";
       document.body.style.overflow = "";
-
-      if (lastPhotoTrigger) lastPhotoTrigger.focus();
+      if (lastTrigger) lastTrigger.focus();
     }
 
-    photoButtons.forEach(button => {
-      button.addEventListener("click", () => openPhotoViewer(button));
+    document.querySelectorAll("[data-photo-viewer]").forEach(button => button.addEventListener("click", () => openPhotoViewer(button)));
+    closeButton.addEventListener("click", closePhotoViewer);
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) closePhotoViewer();
     });
-
-    photoViewerClose.addEventListener("click", closePhotoViewer);
-
-    photoViewer.addEventListener("click", event => {
-      if (event.target === photoViewer) closePhotoViewer();
-    });
-
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && photoViewer.classList.contains("show")) {
-        closePhotoViewer();
-      }
+      if (event.key !== "Escape") return;
+      if (sidebar.classList.contains("open")) mobileSidebar(false, true);
+      if (viewer.classList.contains("show")) closePhotoViewer();
     });
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    $("year").textContent = new Date().getFullYear();
   </script>
-
 </body>
 </html>
