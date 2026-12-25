@@ -1,101 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e31b23">
-<meta name="robots" content="noindex, follow">
-<title>404 | Page Not Found | David Agootson</title>
-
-  <!-- Google Search site-name information -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "David Agootson",
-  "alternateName": [
-    "Agootson",
-    "David Agootson"
-  ],
-  "url": "https://agootson.is-a.dev/"
-}
-</script>
-  
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
-
-:root{--bg:#f7f8fa;--white:#fff;--text:#171a1f;--muted:#747981;--line:#e7e9ed;--red:#e31b23;--red-soft:#fff1f2;--red-dark:#b9151c}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%}
-body{background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-
-.page{width:min(760px,calc(100% - 36px));flex:1;margin-inline:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 0}
-.logo{color:var(--red);font-size:.9rem;font-weight:800;letter-spacing:.08em;margin-bottom:55px}
-.error-code{font-size:clamp(7rem,24vw,13rem);line-height:.78;font-weight:800;letter-spacing:-.1em;color:var(--text)}
-.error-code span{color:var(--red)}
-.eyebrow{margin-top:35px;color:var(--red);font-size:.66rem;font-weight:800;letter-spacing:.2em}
-h1{margin-top:12px;font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;letter-spacing:-.055em}
-.message{max-width:570px;margin:16px auto 0;color:var(--muted);font-size:.82rem;line-height:1.85}
-.actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;margin-top:28px;width:100%}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:0 18px;border-radius:8px;font-size:.7rem;font-weight:800;transition:.18s ease}
-.btn.primary{background:var(--red);color:#fff}
-.btn.primary:hover{background:var(--red-dark);transform:translateY(-2px)}
-.btn.secondary{background:var(--white);border:1px solid var(--line);color:var(--text)}
-.btn.secondary:hover{color:var(--red);border-color:#efb9bd;background:var(--red-soft);transform:translateY(-2px)}
-
-footer{width:100%;margin-top:auto;padding:28px 28px 22px;border-top:1px solid var(--line);text-align:center}
-.socials{width:100%;display:flex;justify-content:center;align-items:center;gap:7px;margin-inline:auto}
-.socials a{width:45px;height:45px;display:grid;place-items:center;flex:0 0 45px;border:1px solid #dfe2e7;border-radius:50%;background:#fff;color:#666d76;font-size:.92rem;font-weight:500;transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
-.socials a i{line-height:1}
-.socials a:hover{color:var(--red);background:var(--red-soft);border-color:#f2b9bd;transform:translateY(-3px);box-shadow:0 8px 18px rgba(220,38,46,.12)}
-.copyright{margin:34px auto 0;color:#7d8795;font-size:.7rem}
-
-@media(max-width:600px){
-.page{width:calc(100% - 28px);padding:40px 0}
-footer{padding:24px 14px 20px}
-.socials{gap:6px}
-.socials a{width:40px;height:40px;flex-basis:40px}
-.copyright{margin-top:28px;font-size:.64rem}
-}
-@media(max-width:380px){
-.page{width:calc(100% - 22px)}
-.socials{gap:4px}
-.socials a{width:38px;height:38px;flex-basis:38px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e31b23">
+  <meta name="robots" content="noindex, follow">
+  <title>Page Not Found (404) | David Agootson</title>
+  <link rel="icon" type="image/png" href="/images.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --bg:#f7f8fa; --text:#171a1f; --muted:#656a72; --line:#e7e9ed; --red:#e31b23; --red-soft:#fff1f2;
+      --glass:linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+      --glass-red:linear-gradient(135deg, rgba(227,27,35,.90), rgba(185,21,28,.74));
+      --edge:rgba(255,255,255,.85);
+      --shadow:inset 0 1px 1px #fff, inset 0 -1px 2px rgba(255,255,255,.55), 0 10px 30px rgba(18,28,45,.09);
+      --frost:blur(18px) saturate(180%);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden; isolation:isolate; background:var(--bg); color:var(--text); font-family:Inter, Arial, sans-serif; }
+    body::before {
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(227,27,35,.20), transparent 32%),
+        radial-gradient(circle at 85% 70%, rgba(227,27,35,.15), transparent 34%),
+        radial-gradient(circle at 10% 90%, rgba(116,121,129,.14), transparent 30%);
+    }
+    a { text-decoration:none; color:inherit; }
+    :focus-visible { outline:3px solid rgba(227,27,35,.55); outline-offset:3px; }
+    .page { flex:1; display:grid; place-content:center; justify-items:center; width:100%; padding:40px 14px; text-align:center; }
+    .panel, .btn, .socials a { background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow); -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); }
+    .panel { width:100%; max-width:720px; padding:clamp(28px,6vw,56px) 20px; border-radius:32px; }
+    .logo { display:inline-block; margin-bottom:42px; color:var(--red); font-size:.9rem; font-weight:800; letter-spacing:.08em; }
+    .code { font-size:clamp(6.5rem,24vw,12rem); line-height:.8; font-weight:800; letter-spacing:-.08em; }
+    .code span { color:var(--red); }
+    h1 { margin-top:34px; font-size:clamp(1.8rem,5vw,3rem); line-height:1.1; letter-spacing:-.05em; }
+    .message { max-width:520px; margin:16px auto 0; color:var(--muted); font-size:.9rem; line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:28px; }
+    .btn { min-height:44px; display:inline-flex; align-items:center; gap:8px; padding:0 20px; border-radius:999px; font:800 .78rem Inter, Arial, sans-serif; color:var(--text); cursor:pointer; transition:transform .18s, color .18s; }
+    .btn.primary { background:var(--glass-red); border-color:rgba(255,255,255,.45); color:#fff; }
+    .btn:hover, .socials a:hover { transform:translateY(-2px); }
+    .btn:not(.primary):hover, .socials a:hover { color:var(--red); }
+    footer { padding:28px 14px 22px; border-top:1px solid var(--line); text-align:center; }
+    .socials { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+    .socials a { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; color:#666d76; font-size:.92rem; transition:transform .2s, color .2s; }
+    .copyright { margin-top:28px; color:#6f747c; font-size:.7rem; }
+    @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+    @media (prefers-reduced-transparency:reduce) { .panel, .btn:not(.primary), .socials a { background:#fff; -webkit-backdrop-filter:none; backdrop-filter:none; } }
+  </style>
 </head>
 <body>
 
 <main class="page">
-  <div class="logo">AGOOTSON</div>
-  <div class="error-code">4<span>0</span>4</div>
-  <div class="eyebrow">PAGE NOT FOUND</div>
-  <h1>This page does not exist.</h1>
-  <p class="message">
-    The page you are looking for is not available. It may have been moved or the link may be wrong.
-  </p>
-  <div class="actions">
-    <a class="btn primary" href="index.html">Home</a>
-    <a class="btn secondary" href="javascript:history.back()">Back</a>
+  <div class="panel">
+    <a class="logo" href="/">AGOOTSON</a>
+    <div class="code" aria-hidden="true">4<span>0</span>4</div>
+    <h1>This page does not exist.</h1>
+    <p class="message">The page you are looking for is not available. It may have been moved or the link may be wrong.</p>
+    <div class="actions">
+      <a class="btn primary" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i>Home</a>
+      <button class="btn" id="back" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back</button>
+      <a class="btn" href="/project.html">Projects</a>
+      <a class="btn" href="/contact.html">Contact me</a>
+    </div>
   </div>
 </main>
 
 <footer>
-  <div class="socials" aria-label="Social links">
-    <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-    <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
-    <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
-    <a href="https://x.com/agootson" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-    <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-    <a href="https://www.youtube.com/@agootson" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-    <a href="https://www.reddit.com/user/hereoutsidethebox/" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
-  </div>
+  <nav class="socials" aria-label="Social links">
+    <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+    <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+    <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+    <a href="https://x.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+    <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+    <a href="https://www.youtube.com/@agootson" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+    <a href="https://www.reddit.com/user/hereoutsidethebox/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
+  </nav>
   <p class="copyright">© <span id="year"></span> David Agootson. All rights reserved.</p>
 </footer>
 
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  // Go back if there is history, otherwise go home.
+  document.getElementById("back").addEventListener("click", () => {
+    if (history.length > 1) history.back();
+    else location.href = "/";
+  });
+</script>
 </body>
 </html>
