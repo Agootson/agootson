@@ -1,553 +1,213 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#e31b23">
-  <meta name="description" content="About David Agootson — a South Sudanese Computer Science and Engineering student building projects and learning technology.">
+  <meta name="author" content="David Agootson">
+  <link rel="canonical" href="https://agootson.is-a.dev/about.html">
   <link rel="icon" type="image/png" href="images.png">
-  <title>About Me | David Agootson</title>
-
-  <!-- Google Search site-name information -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "agootson.is-a.dev",
-    "alternateName": [
-      "Agootson",
-      "David Agootson"
-    ],
-    "url": "https://agootson.is-a.dev/"
-  }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <title>About David Agootson | South Sudanese CSE Student</title>
+  <meta name="description" content="Meet David Agootson, a South Sudanese Computer Science and Engineering student at Gujarat Technological University, building web projects in India.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://agootson.is-a.dev/about.html">
+  <meta property="og:title" content="About David Agootson | South Sudanese CSE Student">
+  <meta property="og:description" content="Meet David Agootson, a South Sudanese Computer Science and Engineering student at Gujarat Technological University, building web projects in India.">
+  <meta property="og:site_name" content="David Agootson">
+  <meta property="og:image" content="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.29%20PM.jpeg">
+  <meta property="og:image:alt" content="David Agootson">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About David Agootson | South Sudanese CSE Student">
+  <meta name="twitter:description" content="Meet David Agootson, a South Sudanese Computer Science and Engineering student at Gujarat Technological University, building web projects in India.">
+  <meta name="twitter:image" content="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.29%20PM.jpeg">
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
-
     :root {
-      --bg: #f7f8fa;
-      --white: #ffffff;
-      --text: #171a1f;
-      --muted: #747981;
-      --line: #e7e9ed;
-      --red: #e31b23;
-      --red-soft: #fff1f2;
-      --red-dark: #b9151c;
-      --sidebar: 250px;
-      --sidebar-small: 78px;
+      --bg:#f7f8fa; --white:#ffffff; --text:#171a1f; --muted:#656a72; --line:#e7e9ed;
+      --red:#e31b23; --red-soft:#fff1f2; --red-dark:#b9151c;
+      --sidebar:250px; --sidebar-small:78px;
+      --glass:linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+      --glass-red:linear-gradient(135deg, rgba(227,27,35,.90), rgba(185,21,28,.74));
+      --edge:rgba(255,255,255,.85);
+      --shadow:inset 0 1px 1px #fff, inset 0 -1px 2px rgba(255,255,255,.55), 0 10px 30px rgba(18,28,45,.09);
+      --frost:blur(18px) saturate(180%);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { min-height:100vh; background:var(--bg); color:var(--text); font-family:Inter, Arial, sans-serif; overflow-x:hidden; isolation:isolate; }
+    body::before {
+      content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(227,27,35,.20), transparent 30%),
+        radial-gradient(circle at 88% 12%, rgba(227,27,35,.11), transparent 32%),
+        radial-gradient(circle at 70% 85%, rgba(227,27,35,.14), transparent 34%),
+        radial-gradient(circle at 15% 92%, rgba(116,121,129,.14), transparent 30%);
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    :focus-visible { outline:3px solid rgba(227,27,35,.55); outline-offset:3px; }
+    .skip-link { position:fixed; top:12px; left:12px; z-index:2000; padding:11px 15px; border-radius:8px; background:var(--text); color:#fff; font-size:.8rem; font-weight:700; transform:translateY(-160%); }
+    .skip-link:focus { transform:none; }
+
+    .glass, .sidebar, .card, .socials a, .actions a {
+      background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow);
+      -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    .sidebar { position:fixed; inset:0 auto 0 0; z-index:1000; width:var(--sidebar); display:flex; flex-direction:column; padding:30px 16px 22px; border-width:0 1px 0 0; transition:width .25s, transform .25s, visibility .25s; }
+    .collapse, .mobile-menu, .actions a.primary { background:var(--glass-red); border:1px solid rgba(255,255,255,.45); color:#fff; cursor:pointer; box-shadow:inset 0 1px 1px rgba(255,255,255,.6), 0 8px 22px rgba(227,27,35,.25); }
+    .collapse { position:absolute; top:18px; right:-19px; width:38px; height:38px; border-radius:50%; font-size:1.5rem; line-height:1; }
+    .nav { display:flex; flex-direction:column; gap:4px; }
+    .nav a { position:relative; min-height:48px; display:flex; align-items:center; gap:17px; padding:10px 14px; border:1px solid transparent; border-radius:14px; color:#666b73; font-size:.79rem; font-weight:600; transition:background .18s, color .18s; }
+    .nav a:hover, .nav a.active { color:var(--red); background:linear-gradient(135deg, rgba(227,27,35,.13), rgba(255,241,242,.45)); border-color:var(--edge); box-shadow:inset 0 1px 1px #fff, 0 4px 14px rgba(227,27,35,.10); }
+    .nav a.active::before { content:""; position:absolute; left:-16px; top:8px; bottom:8px; width:4px; border-radius:0 4px 4px 0; background:var(--red); }
+    .icon { width:22px; flex:0 0 22px; text-align:center; font-size:.95rem; }
+    body.collapsed .sidebar { width:var(--sidebar-small); }
+    body.collapsed .nav-label { display:none; }
+    body.collapsed .nav a { justify-content:center; padding-inline:0; }
 
-    html { scroll-behavior: smooth; }
+    .main { margin-left:var(--sidebar); transition:margin-left .25s; }
+    body.collapsed .main { margin-left:var(--sidebar-small); }
+    .container, footer { width:min(1120px, calc(100% - 72px)); margin-inline:auto; }
+    .page { padding:86px 0 70px; }
+    .eyebrow { margin-bottom:14px; color:var(--red); font-size:.68rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { font-size:clamp(2.8rem,6vw,5.2rem); line-height:1; letter-spacing:-.065em; }
+    h1 span { color:var(--red); }
+    .lead { max-width:720px; margin-top:20px; color:var(--muted); font-size:.95rem; line-height:1.85; }
+    .construction { display:flex; gap:12px; max-width:720px; margin-top:26px; padding:16px 18px; border-left:4px solid var(--red); border-radius:16px; font-size:.78rem; line-height:1.7; }
+    .construction i { color:var(--red); margin-top:4px; }
+    .construction p { color:var(--muted); }
+    .section { padding:56px 0 10px; }
+    h2 { font-size:clamp(1.7rem,3vw,2.7rem); line-height:1.1; letter-spacing:-.05em; }
+    .note { max-width:680px; margin-top:13px; color:var(--muted); font-size:.85rem; line-height:1.8; }
+    .grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; margin-top:28px; }
+    .card { padding:26px; border-radius:24px; }
+    .card i { width:42px; height:42px; display:grid; place-items:center; margin-bottom:17px; border-radius:13px; background:var(--red-soft); color:var(--red); box-shadow:inset 0 1px 1px #fff; }
+    .card h3 { font-size:1rem; }
+    .card p { margin-top:10px; color:var(--muted); font-size:.82rem; line-height:1.8; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .actions a { padding:13px 20px; border-radius:999px; font-size:.8rem; font-weight:700; }
 
-    body {
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, Arial, sans-serif;
-      overflow-x: hidden;
+    footer { display:grid; justify-items:center; gap:16px; padding:42px 0 28px; border-top:1px solid var(--line); }
+    .socials { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+    .socials a { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; color:#666d76; font-size:.92rem; transition:transform .2s, color .2s; }
+    .socials a:hover { color:var(--red); transform:translateY(-3px); }
+    .copyright { color:#6f747c; font-size:.68rem; text-align:center; }
+    .mobile-menu, .backdrop { display:none; }
+
+    @media (max-width:1050px) {
+      :root { --sidebar:225px; }
+      .container, footer { width:min(calc(100% - 48px), 900px); }
     }
-
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-
-    /* SIDEBAR */
-    .sidebar {
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 1000;
-      width: var(--sidebar);
-      display: flex;
-      flex-direction: column;
-      padding: 30px 16px 22px;
-      background: var(--white);
-      border-right: 1px solid var(--line);
-      transition: width .25s ease, transform .25s ease;
+    @media (max-width:900px) {
+      .sidebar { width:min(285px,86vw); transform:translateX(-105%); visibility:hidden; }
+      .sidebar.open { transform:none; visibility:visible; }
+      .collapse { display:none; }
+      .main, body.collapsed .main { margin-left:0; }
+      body.collapsed .sidebar { width:min(285px,86vw); }
+      body.collapsed .nav-label { display:inline; }
+      body.collapsed .nav a { justify-content:flex-start; padding-inline:14px; }
+      .mobile-menu { position:fixed; top:14px; left:14px; z-index:1100; width:43px; height:43px; display:grid; place-items:center; border-radius:14px; -webkit-backdrop-filter:var(--frost); backdrop-filter:var(--frost); }
+      .sidebar.open ~ .mobile-menu { left:calc(min(285px, 86vw) - 55px); }
+      .backdrop { display:block; position:fixed; inset:0; z-index:900; background:rgba(20,27,39,.35); opacity:0; visibility:hidden; transition:.2s; }
+      .backdrop.show { opacity:1; visibility:visible; }
+      .grid { grid-template-columns:1fr; }
     }
-
-    .collapse {
-      position: absolute;
-      top: 18px;
-      right: -19px;
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border: 0;
-      border-radius: 50%;
-      color: white;
-      background: var(--red);
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(227,27,35,.18);
-      transition: .2s ease;
+    @media (max-width:600px) {
+      .container, footer { width:calc(100% - 28px); }
+      h1 { font-size:clamp(2.5rem,13vw,4rem); }
+      .card { padding:22px; }
     }
-
-    .collapse:hover {
-      background: var(--red-dark);
-      transform: scale(1.05);
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
     }
-
-    .collapse span {
-      font-size: 1.5rem;
-      line-height: 1;
-      transform: translateY(-1px);
-    }
-
-    .nav { display: flex; flex-direction: column; gap: 4px; }
-
-    .nav a {
-      position: relative;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      gap: 17px;
-      padding: 10px 14px;
-      border-radius: 7px;
-      color: #72767d;
-      font-size: .79rem;
-      font-weight: 600;
-      transition: background .18s ease, color .18s ease, transform .18s ease;
-    }
-
-    .nav a:hover {
-      color: var(--red);
-      background: #fff5f5;
-      transform: translateX(2px);
-    }
-
-    .nav a.active {
-      color: var(--red);
-      background: var(--red-soft);
-    }
-
-    .nav a.active::before {
-      content: "";
-      position: absolute;
-      left: -16px;
-      top: 8px;
-      bottom: 8px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: var(--red);
-    }
-
-    .icon {
-      width: 22px;
-      flex: 0 0 22px;
-      display: grid;
-      place-items: center;
-      color: #737982;
-      font-size: .95rem;
-      line-height: 1;
-      transition: color .18s ease, transform .18s ease;
-    }
-
-    .nav a:hover .icon { transform: scale(1.06); }
-
-    .nav a:hover .icon,
-    .nav a.active .icon { color: var(--red); }
-
-    body.collapsed .sidebar { width: var(--sidebar-small); }
-    body.collapsed .nav-label { display: none; }
-
-    body.collapsed .nav a {
-      justify-content: center;
-      padding-inline: 0;
-    }
-
-    body.collapsed .collapse span { transform: rotate(180deg); }
-
-    /* MAIN CONTENT */
-    .main {
-      margin-left: var(--sidebar);
-      transition: margin-left .25s ease;
-    }
-
-    body.collapsed .main { margin-left: var(--sidebar-small); }
-
-    .container {
-      width: min(1120px, calc(100% - 72px));
-      margin-inline: auto;
-    }
-
-    .page {
-      min-height: calc(100vh - 180px);
-      padding: 86px 0 70px;
-    }
-
-    .eyebrow {
-      margin-bottom: 14px;
-      color: var(--red);
-      font-size: .66rem;
-      font-weight: 800;
-      letter-spacing: .2em;
-    }
-
-    .page h1 {
-      max-width: 850px;
-      font-size: clamp(2.8rem, 6vw, 5.2rem);
-      line-height: .95;
-      letter-spacing: -.075em;
-    }
-
-    .page h1 span { color: var(--red); }
-
-    .lead {
-      max-width: 720px;
-      margin-top: 20px;
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.85;
-    }
-
-    /* UNDER CONSTRUCTION NOTICE */
-    .construction {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin: 0 0 36px;
-      padding: 16px 18px;
-      border: 1px solid #f2c7ca;
-      border-left: 4px solid var(--red);
-      border-radius: 9px;
-      background: var(--red-soft);
-    }
-
-    .construction > i {
-      color: var(--red);
-      margin-top: 3px;
-    }
-
-    .construction strong {
-      display: block;
-      font-size: .78rem;
-    }
-
-    .construction p {
-      margin-top: 5px;
-      color: #686d75;
-      font-size: .72rem;
-      line-height: 1.7;
-    }
-
-    /* SECTIONS */
-    .section { padding: 56px 0 10px; }
-
-    .section-title {
-      font-size: clamp(1.7rem, 3vw, 2.7rem);
-      line-height: 1.05;
-      letter-spacing: -.055em;
-    }
-
-    .section-note {
-      max-width: 680px;
-      margin-top: 13px;
-      color: var(--muted);
-      font-size: .8rem;
-      line-height: 1.8;
-    }
-
-    /* ABOUT CARDS */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 28px;
-    }
-
-    .card {
-      padding: 26px;
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #f0c3c6;
-      box-shadow: 0 14px 35px rgba(18,28,45,.07);
-    }
-
-    .card-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--red-soft);
-      color: var(--red);
-      margin-bottom: 17px;
-    }
-
-    .card h3 {
-      font-size: 1rem;
-      letter-spacing: -.02em;
-    }
-
-    .card p {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: .76rem;
-      line-height: 1.8;
-    }
-
-    /* FOOTER */
-    footer {
-      width: min(1120px, calc(100% - 72px));
-      margin-inline: auto;
-      padding: 42px 0 28px;
-      display: grid;
-      grid-template-columns: 1fr;
-      justify-items: center;
-      align-items: center;
-      gap: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .socials {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-      justify-self: center;
-      margin-inline: auto;
-    }
-
-    .socials a {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      border: 1px solid #dfe2e7;
-      border-radius: 50%;
-      background: white;
-      color: #666d76;
-      font-size: .92rem;
-      transition: color .2s ease, background .2s ease,
-        border-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    }
-
-    .socials a:hover {
-      color: var(--red);
-      background: var(--red-soft);
-      border-color: #f2b9bd;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(220,38,46,.12);
-    }
-
-    .copyright {
-      text-align: center;
-      padding-top: 10px;
-      color: #8b9098;
-      font-size: .65rem;
-    }
-
-    /* MOBILE NAVIGATION */
-    .mobile-menu { display: none; }
-    .backdrop { display: none; }
-
-    @media (max-width: 1050px) {
-      :root { --sidebar: 225px; }
-
-      .container,
-      footer { width: min(calc(100% - 48px), 900px); }
-    }
-
-    @media (max-width: 900px) {
-      .sidebar {
-        width: min(285px, 86vw);
-        transform: translateX(-105%);
-        box-shadow: 18px 0 45px rgba(18,28,45,.13);
-      }
-
-      .sidebar.open { transform: translateX(0); }
-      .collapse { display: none; }
-
-      .main,
-      body.collapsed .main { margin-left: 0; }
-
-      .mobile-menu {
-        position: fixed;
-        top: 14px;
-        left: 14px;
-        z-index: 1100;
-        width: 43px;
-        height: 43px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 5px;
-        border: 0;
-        border-radius: 8px;
-        background: var(--red);
-        cursor: pointer;
-        box-shadow: 0 8px 22px rgba(227,27,35,.18);
-      }
-
-      .mobile-menu span {
-        width: 18px;
-        height: 2px;
-        background: white;
-        border-radius: 2px;
-      }
-
-      .backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 900;
-        display: block;
-        background: rgba(20,27,39,.35);
-        opacity: 0;
-        visibility: hidden;
-        transition: .2s ease;
-      }
-
-      .backdrop.show {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .container,
-      footer { width: min(calc(100% - 34px), 720px); }
-
-      .page { padding: 90px 0 55px; }
-
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 600px) {
-      .container,
-      footer { width: calc(100% - 28px); }
-
-      .page h1 { font-size: clamp(2.65rem, 14vw, 4rem); }
-      .lead { font-size: .82rem; }
-      .construction p { font-size: .7rem; }
-      .card { padding: 22px; }
-      footer { text-align: center; }
-    }
-
-    @media (max-width: 380px) {
-      .container,
-      footer { width: calc(100% - 22px); }
-
-      .mobile-menu {
-        top: 10px;
-        left: 10px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
+    @media (prefers-reduced-transparency:reduce) {
+      .glass, .sidebar, .card, .socials a, .actions a:not(.primary) { background:var(--white); -webkit-backdrop-filter:none; backdrop-filter:none; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://agootson.is-a.dev/#person",
+    "name": "David Agootson",
+    "alternateName": "Agootson",
+    "url": "https://agootson.is-a.dev/",
+    "image": "https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.29%20PM.jpeg",
+    "description": "Computer Science and Engineering student at Gujarat Technological University and ICCR scholar from South Sudan.",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Gujarat Technological University"
+    },
+    "nationality": {
+      "@type": "Country",
+      "name": "South Sudan"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/agootson",
+      "https://www.threads.net/@agootson",
+      "https://www.facebook.com/agootson",
+      "https://x.com/agootson",
+      "https://www.instagram.com/agootson",
+      "https://www.youtube.com/@agootson",
+      "https://www.reddit.com/user/hereoutsidethebox/"
+    ]
+  }
+}
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <aside class="sidebar" id="sidebar">
-    <button class="collapse" id="collapse" aria-label="Collapse sidebar">
-      <span>‹</span>
-    </button>
-
+    <button class="collapse" id="collapse" type="button" aria-label="Collapse sidebar">‹</button>
     <nav class="nav" aria-label="Main navigation">
-      <a href="index.html">
-        <span class="icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
-        <span class="nav-label">Home</span>
-      </a>
-
-      <a href="blog.html">
-        <span class="icon"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></span>
-        <span class="nav-label">Blog</span>
-      </a>
-
-      <a href="skills.html">
-        <span class="icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
-        <span class="nav-label">Skills</span>
-      </a>
-
-      <a href="gallery.html">
-        <span class="icon"><i class="fa-regular fa-images" aria-hidden="true"></i></span>
-        <span class="nav-label">Gallery</span>
-      </a>
-
-      <a href="project.html">
-        <span class="icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
-        <span class="nav-label">Projects</span>
-      </a>
-
-      <a href="services.html">
-        <span class="icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span>
-        <span class="nav-label">Services</span>
-      </a>
-
-      <a class="active" href="about.html" aria-current="page">
-        <span class="icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span>
-        <span class="nav-label">About Me</span>
-      </a>
-
-      <a href="contact.html">
-        <span class="icon"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></span>
-        <span class="nav-label">Contact Me</span>
-      </a>
+      <a href="https://agootson.is-a.dev/"><span class="icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="nav-label">Home</span></a>
+      <a href="blog.html"><span class="icon"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></span><span class="nav-label">Blog</span></a>
+      <a href="skills.html"><span class="icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><span class="nav-label">Skills</span></a>
+      <a href="gallery.html"><span class="icon"><i class="fa-regular fa-images" aria-hidden="true"></i></span><span class="nav-label">Gallery</span></a>
+      <a href="project.html"><span class="icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="nav-label">Projects</span></a>
+      <a href="services.html"><span class="icon"><i class="fa-solid fa-briefcase" aria-hidden="true"></i></span><span class="nav-label">Services</span></a>
+      <a class="active" href="about.html" aria-current="page"><span class="icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span><span class="nav-label">About Me</span></a>
+      <a href="contact.html"><span class="icon"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></span><span class="nav-label">Contact Me</span></a>
     </nav>
   </aside>
 
-  <button
-    class="mobile-menu"
-    id="mobileMenu"
-    aria-label="Open navigation"
-    aria-expanded="false"
-    aria-controls="sidebar"
-  >
-    <span></span>
-    <span></span>
-    <span></span>
+  <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
   </button>
-
   <div class="backdrop" id="backdrop"></div>
 
-  <main class="main">
-    <section class="page container">
-
-      <div class="construction" role="status" aria-label="Website under construction">
-        <i class="fa-solid fa-person-digging" aria-hidden="true"></i>
-        <div>
-          <strong>This website is under construction.</strong>
-          <p>
-            I’m still working on the pages and details. Some sections may be
-            incomplete or change as I build and improve the site.
-          </p>
-        </div>
-      </div>
-
-      <div class="eyebrow">ABOUT ME</div>
-
+  <main class="main" id="main-content" tabindex="-1">
+    <div class="page container">
+      <div class="eyebrow">About me</div>
       <h1>I’m David <span>Agootson.</span></h1>
-
       <p class="lead">
         I’m from South Sudan and currently studying Computer Science and
         Engineering in India through an ICCR scholarship. I’m interested in
         technology, the web, and what I can build with the things I’m learning.
       </p>
 
+      <div class="construction glass">
+        <i class="fa-solid fa-person-digging" aria-hidden="true"></i>
+        <div>
+          <strong>This website is under construction.</strong>
+          <p>I’m still working on the pages and details. Some sections may be incomplete or change as I build and improve the site.</p>
+        </div>
+      </div>
+
       <section class="section">
-        <div class="eyebrow">A BIT ABOUT ME</div>
-
-        <h2 class="section-title">Where I’m coming from.</h2>
-
-        <p class="section-note">
+        <div class="eyebrow">A bit about me</div>
+        <h2>Where I’m coming from.</h2>
+        <p class="note">
           I’m a student, but I don’t want to learn computer science only for
           exams. I want to understand how things work and use that knowledge
           to make useful projects. I’m still learning, and I prefer to be
@@ -556,173 +216,100 @@
 
         <div class="grid">
           <article class="card">
-            <div class="card-icon">
-              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-            </div>
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
             <h3>What I’m studying</h3>
-            <p>
-              I study Computer Science and Engineering at Gujarat Technological University. My
-              coursework covers programming, databases, networking, software
-              and computer systems.
-            </p>
+            <p>I study Computer Science and Engineering at Gujarat Technological University. My coursework covers programming, databases, networking, software and computer systems.</p>
           </article>
-
           <article class="card">
-            <div class="card-icon">
-              <i class="fa-solid fa-code" aria-hidden="true"></i>
-            </div>
+            <i class="fa-solid fa-code" aria-hidden="true"></i>
             <h3>What I build</h3>
-            <p>
-              I work on websites and small applications to practise what I
-              learn. My experience includes HTML, CSS, JavaScript, Python
-              coursework, SQL, GitHub, and working with tools such as Supabase
-              and PostgreSQL.
-            </p>
+            <p>I work on websites and small applications to practise what I learn. My experience includes HTML, CSS, JavaScript, Python coursework, SQL, GitHub, and working with tools such as Supabase and PostgreSQL.</p>
           </article>
-
           <article class="card">
-            <div class="card-icon">
-              <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
-            </div>
+            <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
             <h3>Projects and experiments</h3>
-            <p>
-              I use personal projects to learn by doing, including my website,
-              Raanbaai, and MyFinance. They are ongoing learning projects, and
-              I continue to improve them as my skills grow.
-            </p>
+            <p>I use personal projects to learn by doing, including my website, Raanbaai, and MyFinance. They are ongoing learning projects, and I continue to improve them as my skills grow.</p>
           </article>
-
           <article class="card">
-            <div class="card-icon">
-              <i class="fa-solid fa-earth-africa" aria-hidden="true"></i>
-            </div>
+            <i class="fa-solid fa-earth-africa" aria-hidden="true"></i>
             <h3>South Sudan to India</h3>
-            <p>
-              Coming from South Sudan and studying in India has been a big
-              part of my journey. I’m building my technical knowledge while
-              figuring out how I can use it for meaningful work in the future.
-            </p>
+            <p>Coming from South Sudan and studying in India has been a big part of my journey. I’m building my technical knowledge while figuring out how I can use it for meaningful work in the future.</p>
           </article>
         </div>
       </section>
 
       <section class="section">
-        <div class="eyebrow">WHAT’S NEXT</div>
-
-        <h2 class="section-title">Still learning. Still building.</h2>
-
-        <p class="section-note">
+        <div class="eyebrow">What’s next</div>
+        <h2>Still learning. Still building.</h2>
+        <p class="note">
           This website is my own corner of the internet. I’m developing it
           gradually to share my projects, skills, writing and other work.
           I’ll add more as things are ready, rather than pretending everything
           is finished already.
         </p>
+        <div class="actions">
+          <a class="primary" href="project.html">See my projects</a>
+          <a href="contact.html">Contact me</a>
+        </div>
       </section>
-
-    </section>
+    </div>
 
     <footer>
       <div class="socials">
-        <a href="https://www.linkedin.com/in/agootson"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="LinkedIn" title="LinkedIn">
-          <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a href="https://www.threads.net/@agootson"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="Threads" title="Threads">
-          <i class="fa-brands fa-threads"></i>
-        </a>
-
-        <a href="https://www.facebook.com/agootson"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="Facebook" title="Facebook">
-          <i class="fa-brands fa-facebook-f"></i>
-        </a>
-
-        <a href="https://x.com/agootson"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="X" title="X">
-          <i class="fa-brands fa-x-twitter"></i>
-        </a>
-
-        <a href="https://www.instagram.com/agootson"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="Instagram" title="Instagram">
-          <i class="fa-brands fa-instagram"></i>
-        </a>
-
-        <a href="https://www.youtube.com/@agootson"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="YouTube" title="YouTube">
-          <i class="fa-brands fa-youtube"></i>
-        </a>
-
-        <a href="https://www.reddit.com/user/hereoutsidethebox/"
-           target="_blank" rel="noopener noreferrer"
-           aria-label="Reddit" title="Reddit">
-          <i class="fa-brands fa-reddit-alien"></i>
-        </a>
+        <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+        <a href="https://x.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="https://www.youtube.com/@agootson" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        <a href="https://www.reddit.com/user/hereoutsidethebox/" target="_blank" rel="noopener noreferrer" aria-label="Reddit" title="Reddit"><i class="fa-brands fa-reddit-alien" aria-hidden="true"></i></a>
       </div>
-
-      <p class="copyright">
-        © <span id="year"></span> David Agootson. All rights reserved.
-      </p>
+      <p class="copyright">© <span id="year"></span> David Agootson. All rights reserved.</p>
     </footer>
   </main>
 
   <script>
-    const sidebar = document.getElementById("sidebar");
-    const collapse = document.getElementById("collapse");
-    const mobileMenu = document.getElementById("mobileMenu");
-    const backdrop = document.getElementById("backdrop");
+    const $ = id => document.getElementById(id);
+    const sidebar = $("sidebar"), collapse = $("collapse"), mobileMenu = $("mobileMenu"), backdrop = $("backdrop");
+    const KEY = "agootson_sidebar_collapsed"; // same key as the home page
+
+    function setCollapsed(on) {
+      document.body.classList.toggle("collapsed", on);
+      collapse.textContent = on ? "›" : "‹";
+      collapse.setAttribute("aria-expanded", String(!on));
+      collapse.setAttribute("aria-label", on ? "Expand sidebar" : "Collapse sidebar");
+    }
+    try { setCollapsed(localStorage.getItem(KEY) === "true"); } catch (e) {}
 
     collapse.addEventListener("click", () => {
-      document.body.classList.toggle("collapsed");
-
-      const isCollapsed = document.body.classList.contains("collapsed");
-      collapse.setAttribute(
-        "aria-label",
-        isCollapsed ? "Expand sidebar" : "Collapse sidebar"
-      );
+      const on = !document.body.classList.contains("collapsed");
+      setCollapsed(on);
+      try { localStorage.setItem(KEY, String(on)); } catch (e) {}
     });
 
     function mobileSidebar(open) {
       sidebar.classList.toggle("open", open);
       backdrop.classList.toggle("show", open);
       mobileMenu.setAttribute("aria-expanded", String(open));
-      mobileMenu.setAttribute(
-        "aria-label",
-        open ? "Close navigation" : "Open navigation"
-      );
+      mobileMenu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      mobileMenu.firstElementChild.className = "fa-solid " + (open ? "fa-xmark" : "fa-bars");
       document.body.style.overflow = open ? "hidden" : "";
     }
 
-    mobileMenu.addEventListener("click", () => {
-      mobileSidebar(!sidebar.classList.contains("open"));
-    });
-
-    backdrop.addEventListener("click", () => {
-      mobileSidebar(false);
-    });
-
-    sidebar.querySelectorAll(".nav a").forEach(link => {
-      link.addEventListener("click", () => {
-        if (window.innerWidth <= 900) {
-          mobileSidebar(false);
-        }
-      });
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 900) {
+    mobileMenu.addEventListener("click", () => mobileSidebar(!sidebar.classList.contains("open")));
+    backdrop.addEventListener("click", () => mobileSidebar(false));
+    sidebar.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => mobileSidebar(false)));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && sidebar.classList.contains("open")) {
         mobileSidebar(false);
+        mobileMenu.focus();
       }
     });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 900) mobileSidebar(false);
+    });
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    $("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
