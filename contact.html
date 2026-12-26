@@ -291,6 +291,39 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
+
+    /* Liquid glass */
+:root{--muted:#535b67;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--frost:blur(20px) saturate(180%);--shine:inset 0 1px 1px #fff,0 10px 30px rgba(80,30,50,.1)}
+body{background:#eef0f6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 85% 8%,rgba(255,70,80,.36),transparent 34%),radial-gradient(circle at 25% 45%,rgba(80,140,255,.26),transparent 36%),radial-gradient(circle at 80% 80%,rgba(255,165,80,.28),transparent 34%)}
+.sidebar,.socials a{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.sidebar,.lightbox-panel{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.sidebar{inset:12px auto 12px 12px;border-radius:28px}
+.nav{overflow-y:auto;min-height:0}
+.nav a{border-radius:16px}
+.nav a.active::before{display:none}
+.main{margin-left:calc(var(--sidebar) + 12px)}
+body.collapsed .main{margin-left:calc(var(--sidebar-small) + 12px)}
+@media(max-width:900px){
+.sidebar{inset:8px auto 8px 8px;padding-top:72px;visibility:hidden;transform:translateX(-110%);background:rgba(255,255,255,.86)}
+.sidebar.open{visibility:visible;transform:none}
+.main,body.collapsed .main{margin-left:0}
+body.collapsed .nav-label{display:inline}
+.mobile-menu{border-radius:50%}
+}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#fff;--frost:none}body::before{display:none}}
+/* Social icons sized like the Skills page */
+.socials{flex-wrap:wrap;gap:10px}
+.socials a{width:40px;height:40px;font-size:1rem;color:#171a1f}
+.card,.form input,.form textarea{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.card{border-radius:24px;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.card:hover{transform:none;border-color:#fff;box-shadow:var(--shine)}
+.form input,.form textarea{border-radius:16px;font-size:1rem}
+.form label{font-size:.8rem}
+.btn{border-radius:99px;font-size:.85rem;box-shadow:0 8px 20px rgba(227,27,35,.25)}
+.card p,.lead{font-size:.95rem}
+.response-note{color:var(--muted);font-size:.78rem}
+@media(max-width:600px){.card{padding:20px}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -344,7 +377,7 @@
     <section class="page container">
       <div class="eyebrow">LET'S GET IN TOUCH</div>
       <h1>Let's <span>talk.</span></h1>
-      <p class="lead">If you want to get in touch with me, send me a message or each out to me on social media platforms.</p>
+      <p class="lead">If you want to get in touch with me, send me a message or reach out to me on social media platforms.</p>
 
       <section class="section">
         <div class="contact-grid">
@@ -378,8 +411,9 @@
 
     <footer>
       <div class="socials">
+        <a href="https://github.com/agootson" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://www.threads.com/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
         <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
         <a href="https://x.com/agootson" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
         <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -442,8 +476,14 @@
       const name = data.get("name").trim();
       const email = data.get("email").trim();
       const subject = data.get("subject").trim();
-      const category = data.get("category").trim();
+      const category = "General inquiry"; // the form has no category field
       const message = data.get("message").trim();
+
+      if (!name || !email || !subject || !message) {
+        formStatus.textContent = "Please fill in every field.";
+        formStatus.classList.add("show", "error");
+        return;
+      }
 
       submitButton.disabled = true;
       submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
@@ -481,24 +521,14 @@
       }
     });
 
-    document.getElementById("copyLink").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        const btn = document.getElementById("copyLink");
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fa-solid fa-check"></i> Link Copied';
-        setTimeout(() => btn.innerHTML = original, 1800);
-      } catch { alert("Copy failed. Please copy the page address from your browser."); }
+    // Menu: Escape closes it; sidebar button stays labelled
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sidebar.classList.contains("open")) { mobileSidebar(false); mobileMenu.focus(); }
     });
-
-    document.getElementById("sharePage").addEventListener("click", async () => {
-      const shareData = { title: "David Agootson Portfolio", text: "David Agootson's portfolio", url: window.location.href };
-      if (navigator.share) {
-        try { await navigator.share(shareData); } catch {}
-      } else {
-        try { await navigator.clipboard.writeText(window.location.href); alert("Sharing is not supported here. The portfolio link has been copied."); }
-        catch { alert("Sharing is not supported in this browser."); }
-      }
+    collapse.addEventListener("click", () => {
+      const on = document.body.classList.contains("collapsed");
+      collapse.setAttribute("aria-label", on ? "Expand sidebar" : "Collapse sidebar");
+      collapse.setAttribute("aria-expanded", String(!on));
     });
   </script>
 </body>
