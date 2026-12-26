@@ -12,19 +12,7 @@
   <link rel="canonical" href="https://agootson.is-a.dev/services.html">
 
   <title>Services | David Agootson</title>
-  <!-- Google Search site-name information -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "David Agootson",
-  "alternateName": [
-    "agootson.is-a.dev",
-    "David Agootson"
-  ],
-  "url": "https://agootson.is-a.dev/"
-}
-</script>
+
   
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agootson.is-a.dev/services.html">
@@ -643,6 +631,48 @@
       .brief-copy { margin-left: 0; }
     }
 
+
+    /* Liquid glass */
+:root{--muted:#535b67;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--frost:blur(20px) saturate(180%);--shine:inset 0 1px 1px #fff,0 10px 30px rgba(80,30,50,.1)}
+body{background:#eef0f6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 85% 8%,rgba(255,70,80,.36),transparent 34%),radial-gradient(circle at 25% 45%,rgba(80,140,255,.26),transparent 36%),radial-gradient(circle at 80% 80%,rgba(255,165,80,.28),transparent 34%)}
+.sidebar,.socials a{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.sidebar,.lightbox-panel{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.sidebar{inset:12px auto 12px 12px;border-radius:28px}
+.nav{overflow-y:auto;min-height:0}
+.nav a{border-radius:16px}
+.nav a.active::before{display:none}
+.main{margin-left:calc(var(--sidebar) + 12px)}
+body.collapsed .main{margin-left:calc(var(--sidebar-small) + 12px)}
+@media(max-width:900px){
+.sidebar{inset:8px auto 8px 8px;padding-top:72px;visibility:hidden;transform:translateX(-110%);background:rgba(255,255,255,.86)}
+.sidebar.open{visibility:visible;transform:none}
+.main,body.collapsed .main{margin-left:0}
+body.collapsed .nav-label{display:inline}
+.mobile-menu{border-radius:50%}
+}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#fff;--frost:none}body::before{display:none}}
+/* Social icons sized like the Skills page */
+.socials{flex-wrap:wrap;gap:10px}
+.socials a{width:40px;height:40px;font-size:1rem;color:#171a1f}
+.card,.form input,.form textarea{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.card{border-radius:24px;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.card:hover{transform:none;border-color:#fff;box-shadow:var(--shine)}
+.form input,.form textarea{border-radius:16px;font-size:1rem}
+.form label{font-size:.8rem}
+.btn{border-radius:99px;font-size:.85rem;box-shadow:0 8px 20px rgba(227,27,35,.25)}
+.card p,.lead{font-size:.95rem}
+.response-note{color:var(--muted);font-size:.78rem}
+@media(max-width:600px){.card{padding:20px}}
+.service-card,.fit-card,.contact-cta,.brief-copy,.process-grid article{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.service-card,.fit-card,.contact-cta,.process-grid article{border-radius:24px;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.process-grid article{padding:20px;border-top:2px solid var(--red)}
+.service-icon{border-radius:14px}
+.brief-copy,.contact-cta .text-link,.hero .text-link{border-radius:99px}
+.hero .text-link{padding:11px 18px;background:var(--red);color:#fff}
+.service-card p,.fit-card ul,.process-grid p,.hero-description,.section-heading p,.scope-note{font-size:.9rem}
+.service-tags span{font-size:.72rem;border-radius:99px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   </style>
 </head>
 
@@ -709,7 +739,7 @@
         <div class="eyebrow">SERVICES &amp; COLLABORATION</div>
         <h1>Practical digital<br><span>solutions.</span></h1>
         <p class="hero-title">Small, thoughtful projects built with care.</p>
-        <p class="hero-description">I’m David Agootson, a Computer Science and Engineering student at Gujarat Technological University and an ICCR scholar from South Sudan. I enjoy learning by building useful things. This page outlines the kinds of web and technical work I can realistically help with, based on my current skills and project experience.</p>
+        <p class="hero-description">I’m David Agootson, a Computer Science and Engineering student at Gujarat Technological University and an ICCR scholar from South Sudan. My main interests are cybersecurity, especially offensive security, and data analysis. This page outlines the kinds of web and technical work I can realistically help with, based on my current skills and project experience.</p>
         <p class="slogan">Clear requirements, honest communication and a well-defined scope come first.</p>
         <a class="text-link" href="https://agootson.is-a.dev/contact.html">Discuss a project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
       </div>
@@ -723,6 +753,24 @@
       </div>
 
       <div class="service-grid">
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+          <h3>Basic Security Check</h3>
+          <p>A beginner-level review of your own small website: access rules, form handling and common configuration mistakes, with written notes. Requires your permission in writing and is not a penetration test or formal audit.</p>
+          <div class="service-tags"><span>Cybersecurity basics</span><span>Threat awareness</span><span>Checklist review</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+          <h3>Data Cleaning &amp; Analysis</h3>
+          <p>Collect, validate and organise small datasets, then produce basic summaries and charts.</p>
+          <div class="service-tags"><span>Data collection</span><span>Data validation</span><span>Basic analysis</span></div>
+        </article>
+        <article class="service-card">
+          <div class="service-icon"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
+          <h3>Python Programming</h3>
+          <p>Write and debug small scripts and learning utilities, including straightforward data-processing tasks.</p>
+          <div class="service-tags"><span>Python</span><span>Debugging</span><span>Scripting</span></div>
+        </article>
         <article class="service-card">
           <div class="service-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
           <h3>Website Development</h3>
@@ -742,12 +790,6 @@
           <div class="service-tags"><span>Page structure</span><span>Forms</span><span>Mobile-first</span></div>
         </article>
         <article class="service-card">
-          <div class="service-icon"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
-          <h3>Python Programming</h3>
-          <p>Develop small scripts and learning utilities, help debug code, handle files and organise straightforward data-processing tasks.</p>
-          <div class="service-tags"><span>Python</span><span>Debugging</span><span>Automation basics</span></div>
-        </article>
-        <article class="service-card">
           <div class="service-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
           <h3>Database &amp; SQL Support</h3>
           <p>Help structure a small database, write and explain SQL queries, or troubleshoot basic database issues in a learning project.</p>
@@ -758,12 +800,6 @@
           <h3>Basic API Integration</h3>
           <p>Connect a front end to a straightforward REST API, work with JSON responses and diagnose common request or CORS issues within an agreed scope.</p>
           <div class="service-tags"><span>REST</span><span>JSON</span><span>Fetch</span></div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
-          <h3>Basic Data Cleaning &amp; Analysis</h3>
-          <p>Organise small datasets, identify missing or inconsistent values and produce basic summaries or visualisations for learning and project use.</p>
-          <div class="service-tags"><span>Python</span><span>Pandas basics</span><span>Data summaries</span></div>
         </article>
         <article class="service-card">
           <div class="service-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></div>
@@ -778,7 +814,7 @@
           <div class="service-tags"><span>README</span><span>Setup guides</span><span>Diagrams</span></div>
         </article>
       </div>
-      <p class="scope-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <strong>Honest scope:</strong> I accept work that fits my current skills and available time. Large production systems, payment processing, formal security audits and specialist requirements may need an experienced professional.</p>
+      <p class="scope-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <strong>Honest scope:</strong> I accept work that fits my current skills and available time. Large production systems, payment processing, penetration testing, formal security audits and specialist requirements may need an experienced professional.</p>
     </section>
 
     <section class="process container" aria-labelledby="process-heading">
@@ -805,7 +841,8 @@
       <div class="eyebrow">HAVE AN IDEA?</div>
       <h2>Let’s work out the next practical step.</h2>
       <p>Share what you need, your deadline and any links or screenshots that explain the problem. I’ll review the request and let you know whether it is a good fit.</p>
-      <a class="text-link" href="https://agootson.is-a.dev/contact.html">Contact me </a>
+      <a class="text-link" href="https://agootson.is-a.dev/contact.html">Contact me</a>
+      <button class="brief-copy" id="copyBrief" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy project checklist</button>
      
       <p class="brief-feedback" id="briefFeedback" role="status" aria-live="polite"></p>
     </section>
@@ -814,8 +851,9 @@
     
 
       <div class="socials">
+        <a href="https://github.com/agootson" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
         <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-        <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
+        <a href="https://www.threads.com/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i></a>
         <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
         <a href="https://x.com/agootson" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
         <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
@@ -834,19 +872,6 @@
     const collapse = document.getElementById("collapse");
     const mobileMenu = document.getElementById("mobileMenu");
     const backdrop = document.getElementById("backdrop");
-    // Keep navigation visible at all times; no idle auto-hide timer.
-    function showNavigation() {
-      document.body.classList.remove("nav-hidden");
-    }
-
-    // Navigation visibility is persistent, including during scrolling.
-    window.addEventListener("scroll", showNavigation, { passive: true });
-    window.addEventListener("wheel", showNavigation, { passive: true });
-    window.addEventListener("touchmove", showNavigation, { passive: true });
-    sidebar.addEventListener("mouseleave", showNavigation);
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Tab") document.body.classList.remove("nav-hidden");
-    });
 
     collapse.addEventListener("click", () => {
       document.body.classList.toggle("collapsed");
@@ -885,7 +910,7 @@
           "5. What is my deadline?",
           "6. What is my budget or expected scope?",
           "7. Links, screenshots, or examples:"
-        ].join("\\n");
+        ].join("\n");
         try {
           await navigator.clipboard.writeText(brief);
           briefFeedback.textContent = "Checklist copied. Paste it into your project enquiry.";
@@ -895,8 +920,15 @@
       });
     }
 
-    // Start with navigation visible, then tuck it away when reading begins.
-    showNavigation();
+    // Menu: Escape closes it; sidebar button stays labelled
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sidebar.classList.contains("open")) { mobileSidebar(false); mobileMenu.focus(); }
+    });
+    collapse.addEventListener("click", () => {
+      const on = document.body.classList.contains("collapsed");
+      collapse.setAttribute("aria-label", on ? "Expand sidebar" : "Collapse sidebar");
+      collapse.setAttribute("aria-expanded", String(!on));
+    });
   </script>
 
 </body>
