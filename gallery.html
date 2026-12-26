@@ -436,6 +436,39 @@ footer {
       .lightbox-panel { width:100%; }
     }
 
+
+/* Liquid glass */
+:root{--muted:#535b67;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--frost:blur(20px) saturate(180%);--shine:inset 0 1px 1px #fff,0 10px 30px rgba(80,30,50,.1)}
+body{background:#eef0f6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 85% 8%,rgba(255,70,80,.36),transparent 34%),radial-gradient(circle at 25% 45%,rgba(80,140,255,.26),transparent 36%),radial-gradient(circle at 80% 80%,rgba(255,165,80,.28),transparent 34%)}
+.sidebar,.gallery-toolbar,.timeline-year,.empty-state,.lightbox-panel,.gallery-search,.select-control,.tool-btn,.filter-btn,.stat,.socials a{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.sidebar,.gallery-toolbar,.timeline-year,.empty-state,.lightbox-panel{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.lightbox-panel{background:rgba(255,255,255,.86);border-radius:24px}
+.sidebar{inset:12px auto 12px 12px;border-radius:28px}
+.nav{overflow-y:auto;min-height:0}
+.nav a{border-radius:16px}
+.nav a.active::before{display:none}
+.main{margin-left:calc(var(--sidebar) + 12px)}
+body.collapsed .main{margin-left:calc(var(--sidebar-small) + 12px)}
+.gallery-toolbar,.timeline-year,.empty-state{border-radius:24px}
+.gallery-search,.select-control,.tool-btn,.filter-btn{border-radius:99px}
+.tool-btn.active,.tool-btn:hover,.filter-btn.active,.filter-btn:hover{background:rgba(227,27,35,.12);color:#b9151c}
+.memory{border-radius:18px;box-shadow:0 8px 24px rgba(40,30,60,.12)}
+.memory-actions a,.memory-actions button{border-radius:99px}
+.memory:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.memory:focus .memory-info{opacity:1}
+@media(hover:none){.memory-info{opacity:1}}
+@media(max-width:900px){
+.sidebar{inset:8px auto 8px 8px;padding-top:72px;visibility:hidden;transform:translateX(-110%);background:rgba(255,255,255,.86)}
+.sidebar.open{visibility:visible;transform:none}
+.main,body.collapsed .main{margin-left:0}
+body.collapsed .nav-label{display:inline}
+.mobile-menu{border-radius:50%}
+}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#fff;--frost:none}body::before{display:none}}
+/* Social icons sized like the Skills page */
+.socials{flex-wrap:wrap;gap:10px}
+.socials a{width:40px;height:40px;font-size:1rem;color:#171a1f}
   </style>
 </head>
 <body>
@@ -528,13 +561,14 @@ footer {
     <footer>
       
       <div class="socials">
-        <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener"><i class="fa-brands fa-threads"></i></a>
-        <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="https://x.com/agootson" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://www.youtube.com/@agootson" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.reddit.com/user/hereoutsidethebox/" target="_blank" rel="noopener"><i class="fa-brands fa-reddit-alien"></i></a>
+        <a href="https://github.com/agootson" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://www.threads.com/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://x.com/agootson" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@agootson" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://www.reddit.com/user/hereoutsidethebox/" target="_blank" rel="noopener" aria-label="Reddit" title="Reddit"><i class="fa-brands fa-reddit-alien"></i></a>
       </div>
       <p class="copyright">© <span id="year"></span> David Agootson. All rights reserved.</p>
     </footer>
@@ -605,7 +639,7 @@ footer {
       try { return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]")); }
       catch { return new Set(); }
     }
-    function saveFavorites(set) { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...set])); }
+    function saveFavorites(set) { try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...set])); } catch (e) {} }
     function photoKey(photo) { return photo.image || photo.title; }
     function isFavorite(photo) { return getFavorites().has(photoKey(photo)); }
 
@@ -728,7 +762,7 @@ footer {
     );
 
     function normalizeCategory(value) {
-      const cleaned = String(value || "Daily Life").trim().replace(/\\s+/g, " ");
+      const cleaned = String(value || "Daily Life").trim().replace(/\s+/g, " ");
       if (!cleaned) return "Daily Life";
 
       // Match standard categories without regard to capitalisation.
@@ -1040,7 +1074,7 @@ footer {
       commentName.value = "";
       commentInput.value = "";
       await renderComments(photo);
-      commentStatus.textContent = "Comment submitted.";
+      commentStatus.textContent = "Submitted. It will appear once approved.";
       commentStatus.classList.add("success");
     }
 
@@ -1197,6 +1231,47 @@ footer {
 
     setView("grid");
     loadGallery();
+
+    // Fix: swiping quickly could show another photo's comments
+    let commentRequest = 0;
+    renderComments = async photo => {
+      const request = ++commentRequest;
+      commentList.replaceChildren();
+      const { data, error } = await supabaseClient.from("comments")
+        .select("id, name, comment, created_at")
+        .eq("photo_id", photoKey(photo)).eq("status", "approved")
+        .order("created_at", { ascending: false });
+      if (request !== commentRequest) return;
+      if (error || !data.length) {
+        const note = document.createElement("p");
+        note.textContent = error ? "Comments are temporarily unavailable." : "No comments yet.";
+        commentList.replaceChildren(note);
+        return;
+      }
+      commentList.replaceChildren(...data.map(c => {
+        const item = document.createElement("div");
+        item.className = "comment";
+        const small = document.createElement("small");
+        small.textContent = `${c.name || "Visitor"} | ${new Date(c.created_at).toLocaleString()}`;
+        const p = document.createElement("p");
+        p.textContent = c.comment;
+        item.append(small, p);
+        return item;
+      }));
+    };
+    
+    // Keyboard access to photos
+    new MutationObserver(() => {
+      memoryGrid.querySelectorAll(".memory").forEach(card => card.tabIndex = 0);
+    }).observe(memoryGrid, { childList: true });
+    memoryGrid.addEventListener("keydown", e => {
+      if (e.key === "Enter" && e.target.classList.contains("memory")) openLightbox(Number(e.target.dataset.index));
+    });
+    
+    // Escape closes the mobile menu
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && sidebar.classList.contains("open")) { mobileSidebar(false); mobileMenu.focus(); }
+    });
   </script>
 
 </body>
