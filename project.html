@@ -300,6 +300,47 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
+
+    /* Liquid glass */
+:root{--muted:#535b67;--glass:rgba(255,255,255,.55);--edge:rgba(255,255,255,.85);--frost:blur(20px) saturate(180%);--shine:inset 0 1px 1px #fff,0 10px 30px rgba(80,30,50,.1)}
+body{background:#eef0f6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 85% 8%,rgba(255,70,80,.36),transparent 34%),radial-gradient(circle at 25% 45%,rgba(80,140,255,.26),transparent 36%),radial-gradient(circle at 80% 80%,rgba(255,165,80,.28),transparent 34%)}
+.sidebar,.socials a{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.sidebar,.lightbox-panel{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.sidebar{inset:12px auto 12px 12px;border-radius:28px}
+.nav{overflow-y:auto;min-height:0}
+.nav a{border-radius:16px}
+.nav a.active::before{display:none}
+.main{margin-left:calc(var(--sidebar) + 12px)}
+body.collapsed .main{margin-left:calc(var(--sidebar-small) + 12px)}
+@media(max-width:900px){
+.sidebar{inset:8px auto 8px 8px;padding-top:72px;visibility:hidden;transform:translateX(-110%);background:rgba(255,255,255,.86)}
+.sidebar.open{visibility:visible;transform:none}
+.main,body.collapsed .main{margin-left:0}
+body.collapsed .nav-label{display:inline}
+.mobile-menu{border-radius:50%}
+}
+@media(prefers-reduced-transparency:reduce){:root{--glass:#fff;--frost:none}body::before{display:none}}
+/* Social icons sized like the Skills page */
+.socials{flex-wrap:wrap;gap:10px}
+.socials a{width:40px;height:40px;font-size:1rem;color:#171a1f}
+.card,.form input,.form textarea{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.card{border-radius:24px;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.card:hover{transform:none;border-color:#fff;box-shadow:var(--shine)}
+.form input,.form textarea{border-radius:16px;font-size:1rem}
+.form label{font-size:.8rem}
+.btn{border-radius:99px;font-size:.85rem;box-shadow:0 8px 20px rgba(227,27,35,.25)}
+.card p,.lead{font-size:.95rem}
+.response-note{color:var(--muted);font-size:.78rem}
+@media(max-width:600px){.card{padding:20px}}
+.project-search,.project-filter,.no-projects{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shine)}
+.project-search{border-radius:99px;font-size:1rem}
+.project-filter{font-size:.78rem}
+.project-filter.active,.project-filter:hover{background:rgba(227,27,35,.12);color:#b9151c}
+.card:hover{transform:translateY(-4px)}
+.card-icon{border-radius:14px;box-shadow:inset 0 1px 2px #fff}
+.tag,.project-count,.section-note{font-size:.78rem}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   </style>
 </head>
 
@@ -307,7 +348,6 @@
   <aside class="sidebar" id="sidebar">
     <button class="collapse" id="collapse" aria-label="Collapse sidebar"><span>‹</span></button>
     <nav class="nav" aria-label="Main navigation">
-<nav class="nav" aria-label="Main navigation">
       <a class="" href="index.html">
         <span class="icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
         <span class="nav-label">Home</span>
@@ -352,55 +392,69 @@
     
     <section class="page container">
       <div class="eyebrow">SELECTED WORK</div>
-      <h1>Projects built from <span>learning and curiosity.</span></h1>
-      <p class="lead">This collection reflects my practical journey as a Computer Science student. It includes personal web work, experiments and academic technology projects.</p>
+      <h1>Projects and plans from <span>learning and curiosity.</span></h1>
+      <p class="lead">This collection reflects my practical journey as a Computer Science student. My focus is cybersecurity, especially offensive security, and data analysis. It includes coursework, web projects, academic work and what I plan to build next.</p>
 
       <div class="project-tools" role="search" aria-label="Find projects">
         <input class="project-search" id="projectSearch" type="search" placeholder="Search projects or technologies..." aria-label="Search projects">
-        <button class="project-filter active" type="button" data-project-filter="all">All projects</button>
-        <button class="project-filter" type="button" data-project-filter="web">Web</button>
-        <button class="project-filter" type="button" data-project-filter="programming">Programming</button>
-        <button class="project-filter" type="button" data-project-filter="academic">Academic</button>
+        <button class="project-filter active" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+        <button class="project-filter" type="button" data-project-filter="security" aria-pressed="false">Security</button>
+        <button class="project-filter" type="button" data-project-filter="data" aria-pressed="false">Data</button>
+        <button class="project-filter" type="button" data-project-filter="web" aria-pressed="false">Web</button>
+        <button class="project-filter" type="button" data-project-filter="programming" aria-pressed="false">Programming</button>
+        <button class="project-filter" type="button" data-project-filter="academic" aria-pressed="false">Academic</button>
       </div>
-      <p class="project-count" id="projectCount" aria-live="polite">Showing <strong>6</strong> projects</p>
+      <p class="project-count" id="projectCount" aria-live="polite">Showing <strong>8</strong> projects</p>
 
       <section class="section">
         <div class="grid" id="projectGrid">
+          <article class="card" data-category="security" data-search="completed course cybersecurity threat detection">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+            <h3>Cybersecurity Coursework</h3>
+            <p>Completed Cisco Introduction to Cybersecurity, covering threat analysis, network defense and system safeguards.</p>
+            <div class="tags"><span class="tag red">Completed course</span><span class="tag">Cybersecurity</span><span class="tag">Threat detection</span></div>
+          </article>
+          <article class="card" data-category="security" data-search="planned offensive security python">
+            <div class="card-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+            <h3>Home Lab Port Scanner</h3>
+            <p>A Python tool to find open ports on machines in my own lab, to learn how reconnaissance works.</p>
+            <div class="tags"><span class="tag red">Planned</span><span class="tag">Offensive security</span><span class="tag">Python</span></div>
+          </article>
+          <article class="card" data-category="security" data-search="planned offensive security web">
+            <div class="card-icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></div>
+            <h3>Web App Security Review</h3>
+            <p>Testing one of my own web apps for access control and input handling weaknesses, then documenting the fixes.</p>
+            <div class="tags"><span class="tag red">Planned</span><span class="tag">Offensive security</span><span class="tag">Web</span></div>
+          </article>
+          <article class="card" data-category="data programming" data-search="planned data analysis python">
+            <div class="card-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></div>
+            <h3>Data Analysis Mini Project</h3>
+            <p>Collecting, validating and analysing a public dataset with Python, with a short report on the findings.</p>
+            <div class="tags"><span class="tag red">Planned</span><span class="tag">Data analysis</span><span class="tag">Python</span></div>
+          </article>
           <article class="card" data-category="web" data-search="personal portfolio website html css responsive github pages">
-            <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+            <div class="card-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
             <h3>Personal Portfolio Website</h3>
             <p>A responsive personal website for David Agootson, designed with a clean red-and-white visual identity, collapsible sidebar and mobile navigation.</p>
             <div class="tags"><span class="tag red">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div>
           </article>
           <article class="card" data-category="web" data-search="web technology experiments html5 css3 bootstrap responsive design">
-            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+            <div class="card-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
             <h3>Web Technology Experiments</h3>
             <p>Hands-on pages and exercises covering forms, semantic HTML, div layouts, CSS, media queries, Bootstrap grids and responsive design.</p>
             <div class="tags"><span class="tag red">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span></div>
           </article>
           <article class="card" data-category="programming" data-search="python practice projects mysql exception handling database programming">
-            <div class="card-icon"><i class="fa-brands fa-python"></i></div>
+            <div class="card-icon"><i class="fa-brands fa-python" aria-hidden="true"></i></div>
             <h3>Python Practice Projects</h3>
             <p>Python exercises exploring exception handling, database operations and practical programming concepts as part of academic learning.</p>
             <div class="tags"><span class="tag red">Python</span><span class="tag">MySQL</span><span class="tag">Programming</span></div>
           </article>
-          <article class="card" data-category="academic" data-search="data analysis statistics measurement scales univariate bivariate multivariate">
-            <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+          <article class="card" data-category="academic data" data-search="data analysis statistics measurement scales univariate bivariate multivariate">
+            <div class="card-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
             <h3>Data Analysis Work</h3>
             <p>Study-driven work around data measurement scales and univariate, bivariate and multivariate analysis, connecting theory with practical reasoning.</p>
             <div class="tags"><span class="tag red">Data Analysis</span><span class="tag">Statistics</span></div>
-          </article>
-          <article class="card" data-category="academic" data-search="microprocessor studies microcomputers hardware computer architecture">
-            <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
-            <h3>Microprocessor Studies</h3>
-            <p>Academic exploration of microprocessor and microcomputer concepts, components and the relationship between hardware and computing systems.</p>
-            <div class="tags"><span class="tag red">Microprocessors</span><span class="tag">Computer Architecture</span></div>
-          </article>
-          <article class="card" data-category="academic" data-search="compiler design grammar productions programming languages theory">
-            <div class="card-icon"><i class="fa-solid fa-diagram-project"></i></div>
-            <h3>Compiler Design Studies</h3>
-            <p>Academic work around grammars, productions and compiler concepts, building a foundation for understanding how programming languages are processed.</p>
-            <div class="tags"><span class="tag red">Compiler Design</span><span class="tag">Grammar</span><span class="tag">Theory</span></div>
           </article>
         </div>
       </section>
@@ -415,8 +469,9 @@
 
     <footer>
             <div class="socials">
+        <a href="https://github.com/agootson" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="https://www.linkedin.com/in/agootson" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://www.threads.net/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://www.threads.com/@agootson" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><i class="fa-brands fa-threads"></i></a>
         <a href="https://www.facebook.com/agootson" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
         <a href="https://x.com/agootson" target="_blank" rel="noopener" aria-label="X" title="X"><i class="fa-brands fa-x-twitter"></i></a>
         <a href="https://www.instagram.com/agootson" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -460,7 +515,7 @@
       projectCards.forEach(card => {
         const searchable = (card.innerText + " " + (card.dataset.search || "")).toLowerCase();
         const matchesQuery = !query || searchable.includes(query);
-        const matchesCategory = activeProjectFilter === "all" || card.dataset.category === activeProjectFilter;
+        const matchesCategory = activeProjectFilter === "all" || card.dataset.category.split(" ").includes(activeProjectFilter);
         const show = matchesQuery && matchesCategory;
         card.hidden = !show;
         if (show) visible++;
@@ -481,10 +536,23 @@
     projectSearch.addEventListener("input", filterProjects);
     projectFilters.forEach(button => button.addEventListener("click", () => {
       activeProjectFilter = button.dataset.projectFilter;
-      projectFilters.forEach(item => item.classList.toggle("active", item === button));
+      projectFilters.forEach(item => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute("aria-pressed", item === button);
+      });
       filterProjects();
     }));
     filterProjects();
+
+    // Menu: Escape closes it; sidebar button stays labelled
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && sidebar.classList.contains("open")) { mobileSidebar(false); mobileMenu.focus(); }
+    });
+    collapse.addEventListener("click", () => {
+      const on = document.body.classList.contains("collapsed");
+      collapse.setAttribute("aria-label", on ? "Expand sidebar" : "Collapse sidebar");
+      collapse.setAttribute("aria-expanded", String(!on));
+    });
   </script>
 </body>
 </html>
