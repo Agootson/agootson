@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>David Agootson | agootson.is-a.dev</title>
+  <title>agootson.is-a.dev</title>
+  <meta name="application-name" content="agootson.is-a.dev">
   <meta name="description" content="David Agootson is a Computer Science and Engineering student and web developer. Explore projects, skills, writing and photography at agootson.is-a.dev.">
   <meta property="og:image" content="https://agootson.is-a.dev/WhatsApp%20Image%202026-09-03%20at%207.25.29%20PM.jpeg">
   <meta property="og:image:alt" content="David Agootson">
@@ -37,7 +38,7 @@
       "@type": "WebPage",
       "@id": "https://agootson.is-a.dev/#webpage",
       "url": "https://agootson.is-a.dev/",
-      "name": "David Agootson | agootson.is-a.dev",
+      "name": "agootson.is-a.dev",
       "isPartOf": {
         "@id": "https://agootson.is-a.dev/#website"
       },
@@ -463,10 +464,10 @@ body.collapsed .sidebar { width:var(--nav-collapsed-width) !important; min-width
 body.collapsed .nav a { justify-content:center !important; gap:0 !important; padding:10px 0 !important; }
 body.collapsed .nav-label { display:none !important; }
 body.collapsed .collapse span { transform:rotate(180deg) !important; }
-.main { margin-left:var(--nav-width) !important; transition:margin-left .25s ease !important; }
-body.collapsed .main { margin-left:var(--nav-collapsed-width) !important; }
+.main,main { margin-left:var(--nav-width) !important; transition:margin-left .25s ease !important; }
+body.collapsed .main,body.collapsed main { margin-left:var(--nav-collapsed-width) !important; }
 body.nav-hidden .sidebar { transform:none !important; }
-body.nav-hidden .main,body.collapsed.nav-hidden .main { margin-left:0 !important; }
+body.nav-hidden .main,body.collapsed.nav-hidden .main,body.nav-hidden main,body.collapsed.nav-hidden main { margin-left:0 !important; }
 @media (max-width:760px) {
   .sidebar {
     width:min(var(--nav-width),86vw) !important;
@@ -481,15 +482,40 @@ body.nav-hidden .main,body.collapsed.nav-hidden .main { margin-left:0 !important
   }
   .sidebar.open { transform:translateX(0) !important; }
   body.collapsed .sidebar { width:min(var(--nav-width),86vw) !important; min-width:0 !important; }
-  .main,body.collapsed .main,body.nav-hidden .main,body.collapsed.nav-hidden .main { margin-left:0 !important; }
+  .main,body.collapsed .main,body.nav-hidden .main,body.collapsed.nav-hidden .main,main,body.collapsed main,body.nav-hidden main,body.collapsed.nav-hidden main { margin-left:0 !important; }
   body.collapsed .nav a { justify-content:flex-start !important; gap:16px !important; padding:10px 14px !important; }
   body.collapsed .nav-label { display:inline-block !important; }
   body.nav-hidden .sidebar { transform:translateX(calc(-100% - 12px)) !important; }
   body.nav-hidden .sidebar.open { transform:translateX(0) !important; }
 }
+.mobile-menu {
+  box-sizing:border-box !important;
+  position:fixed !important;
+  top:14px !important;
+  left:14px !important;
+  z-index:1100 !important;
+  width:43px !important;
+  height:43px !important;
+  display:none;
+  border:1px solid rgba(255,255,255,.48) !important;
+  border-radius:14px !important;
+  color:#fff !important;
+  background:linear-gradient(145deg,rgba(239,55,62,.96),rgba(178,17,25,.86)) !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 8px 22px rgba(227,27,35,.18) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%) !important;
+  backdrop-filter:blur(14px) saturate(160%) !important;
+}
+@media (min-width:761px) and (max-width:900px) {
+  .mobile-menu { display:none !important; }
+}
+@media (max-width:760px) {
+  .mobile-menu { display:grid !important; place-items:center !important; }
+}
 @media (prefers-reduced-transparency:reduce) {
   .sidebar { background:#fff !important; border-right:1px solid #e7e9ed !important; box-shadow:0 8px 28px rgba(18,28,45,.08) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 }
+
+
 
 </style>
   <script type="application/ld+json">
@@ -525,11 +551,11 @@ body.nav-hidden .main,body.collapsed.nav-hidden .main { margin-left:0 !important
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agootson.is-a.dev/">
-  <meta property="og:title" content="David Agootson | agootson.is-a.dev">
+  <meta property="og:title" content="agootson.is-a.dev">
   <meta property="og:description" content="David Agootson is a Computer Science and Engineering student and web developer. Explore projects, skills, writing and photography at agootson.is-a.dev.">
   <meta property="og:site_name" content="agootson.is-a.dev">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="David Agootson | agootson.is-a.dev">
+  <meta name="twitter:title" content="agootson.is-a.dev">
   <meta name="twitter:description" content="David Agootson is a Computer Science and Engineering student and web developer. Explore projects, skills, writing and photography at agootson.is-a.dev.">
 </head>
 
